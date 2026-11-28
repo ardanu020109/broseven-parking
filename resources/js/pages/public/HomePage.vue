@@ -1,4 +1,4 @@
-﻿<script setup>
+<script setup>
 import { onMounted, ref } from 'vue';
 import QRCode from 'qrcode';
 import { useDateFormat } from '@/composables/useDateFormat';

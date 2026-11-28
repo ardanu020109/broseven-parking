@@ -1,4 +1,4 @@
-﻿# BroSeven! Parking - Catatan Progres
+# BroSeven! Parking - Catatan Progres
 
 ## Environment
 - Laravel 13 (PHP 8.3+)
@@ -10,7 +10,7 @@
 ## Tahap
 - [x] Tahap 1 - Persiapan environment dan project Laravel 13
 - [ ] Tahap 2 - Instalasi Vue 3, Vite, router
-- [ ] Tahap 3 - CSS manual dan color palette
+- [x] Tahap 3 - CSS manual dan color palette
 - [ ] Tahap 4 - Database dan migration
 - [ ] Tahap 5 - Model dan relasi
 - [ ] Tahap 6 - Autentikasi dan registrasi karyawan

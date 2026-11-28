@@ -1,4 +1,4 @@
-﻿const TIMEZONE = 'Asia/Makassar';
+const TIMEZONE = 'Asia/Makassar';
 
 const formatter = new Intl.DateTimeFormat('en-GB', {
     timeZone: TIMEZONE,

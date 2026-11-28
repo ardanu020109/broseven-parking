@@ -1,4 +1,4 @@
-﻿const numberFormatter = new Intl.NumberFormat('id-ID', {
+const numberFormatter = new Intl.NumberFormat('id-ID', {
     maximumFractionDigits: 0,
 });
 
