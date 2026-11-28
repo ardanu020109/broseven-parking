@@ -1,0 +1,24 @@
+﻿:root {
+    --color-navy: #011638;
+    --color-blue: #0D21A1;
+    --color-white: #EFF0F2;
+    --color-yellow: #EEC643;
+    --color-black: #141414;
+}
+
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    margin: 0;
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    background: var(--color-white);
+    color: var(--color-black);
+}
