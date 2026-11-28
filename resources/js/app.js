@@ -2,6 +2,19 @@ import { createApp } from 'vue';
 import '@fontsource-variable/inter';
 import App from './App.vue';
 import router from './router';
+import { useAuth } from './composables/useAuth';
 import './styles/main.css';
+import './styles/auth.css';
+
+const auth = useAuth();
+
+// Dipicu oleh interceptor API saat session berakhir atau akun dinonaktifkan.
+window.addEventListener('auth:expired', () => {
+    auth.clear();
+
+    if (router.currentRoute.value.meta.requiresAuth) {
+        router.replace({ name: 'login', query: { expired: '1' } });
+    }
+});
 
 createApp(App).use(router).mount('#app');

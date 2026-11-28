@@ -1,39 +1,30 @@
 <script setup>
-import { onMounted, ref } from 'vue';
-import QRCode from 'qrcode';
-import { useDateFormat } from '@/composables/useDateFormat';
-import { useCurrency } from '@/composables/useCurrency';
+import { SquareParking } from 'lucide-vue-next';
+import { useAuth } from '@/composables/useAuth';
 
-const { formatDate, formatDateTime } = useDateFormat();
-const { formatRupiah } = useCurrency();
-
-const now = new Date();
-const qrImage = ref('');
-
-onMounted(async () => {
-    qrImage.value = await QRCode.toDataURL('BROSEVEN-TEST-TOKEN', {
-        width: 160,
-        margin: 1,
-        color: { dark: '#011638', light: '#EFF0F2' },
-    });
-});
+const auth = useAuth();
 </script>
 
 <template>
-    <main style="max-width: 640px; margin: 48px auto; padding: 0 20px">
-        <h1 style="color: var(--color-navy)">BroSeven! Parking</h1>
-        <p>Tes environment Tahap 2: Vue 3 + Vite berjalan.</p>
-
-        <ul>
-            <li>Tanggal: <strong>{{ formatDate(now) }}</strong></li>
-            <li>Tanggal dan waktu: <strong>{{ formatDateTime(now) }}</strong></li>
-            <li>Mata uang: <strong>{{ formatRupiah(5000) }}</strong>, <strong>{{ formatRupiah(15000) }}</strong></li>
-        </ul>
-
-        <img v-if="qrImage" :src="qrImage" alt="QR Test" width="160" height="160" />
-
-        <p style="margin-top: 24px">
-            <RouterLink to="/halaman-tidak-ada">Tes halaman 404</RouterLink>
+    <main class="container" style="padding: 96px 0; text-align: center">
+        <span class="brand-mark" style="margin: 0 auto 20px; width: 56px; height: 56px; border-radius: 16px">
+            <SquareParking :size="28" />
+        </span>
+        <h1 style="font-size: clamp(2rem, 5vw, 3.2rem); margin-bottom: 12px">
+            Smart Parking Management for a Better Experience
+        </h1>
+        <p class="text-muted" style="max-width: 560px; margin: 0 auto 28px">
+            Kelola parkir lebih mudah, cepat, dan transparan dengan sistem manajemen parkir modern dari BroSeven! Parking.
         </p>
+
+        <div class="row" style="justify-content: center">
+            <template v-if="auth.isAuthenticated.value">
+                <RouterLink :to="auth.homePath()" class="btn btn-primary btn-lg">Ke Dashboard</RouterLink>
+            </template>
+            <template v-else>
+                <RouterLink to="/login" class="btn btn-primary btn-lg">Login Karyawan</RouterLink>
+                <RouterLink to="/register" class="btn btn-secondary btn-lg">Registrasi Karyawan</RouterLink>
+            </template>
+        </div>
     </main>
 </template>
