@@ -9,9 +9,9 @@
 
 ## Tahap
 - [x] Tahap 1 - Persiapan environment dan project Laravel 13
-- [ ] Tahap 2 - Instalasi Vue 3, Vite, router
+- [x] Tahap 2 - Instalasi Vue 3, Vite, router
 - [x] Tahap 3 - CSS manual dan color palette
-- [ ] Tahap 4 - Database dan migration
+- [x] Tahap 4 - Database dan migration
 - [ ] Tahap 5 - Model dan relasi
 - [ ] Tahap 6 - Autentikasi dan registrasi karyawan
 - [ ] Tahap 7 - Role middleware
