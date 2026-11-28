@@ -1,10 +1,11 @@
-﻿:root {
-    --color-navy: #011638;
-    --color-blue: #0D21A1;
-    --color-white: #EFF0F2;
-    --color-yellow: #EEC643;
-    --color-black: #141414;
-}
+﻿@import './variables.css';
+@import './layout.css';
+@import './components.css';
+@import './print.css';
+
+/* ==========================================================================
+   Reset & dasar
+   ========================================================================== */
 
 *,
 *::before,
@@ -13,12 +14,144 @@
 }
 
 html {
+    font-size: 16px;
     scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
 }
 
 body {
     margin: 0;
-    font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
     background: var(--color-white);
-    color: var(--color-black);
+    color: var(--color-text);
+    font-family: var(--font-sans);
+    font-size: 1rem;
+    line-height: 1.55;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+    margin: 0 0 0.5em;
+    color: var(--color-navy);
+    font-weight: 700;
+    line-height: 1.2;
+    letter-spacing: -0.015em;
+}
+
+p {
+    margin: 0 0 1em;
+}
+
+a {
+    color: var(--color-blue);
+    transition: color var(--transition);
+}
+
+a:hover {
+    color: var(--color-blue-700);
+}
+
+img,
+svg {
+    max-width: 100%;
+}
+
+button,
+input,
+select,
+textarea {
+    font: inherit;
+}
+
+:focus-visible {
+    outline: 3px solid rgba(13, 33, 161, 0.4);
+    outline-offset: 2px;
+}
+
+::selection {
+    background: var(--color-yellow);
+    color: var(--color-navy);
+}
+
+/* ==========================================================================
+   Scrollbar modern
+   ========================================================================== */
+
+/* Chrome, Edge, Safari */
+::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+}
+
+::-webkit-scrollbar-track {
+    background: var(--color-white);
+}
+
+::-webkit-scrollbar-thumb {
+    background: var(--color-navy);
+    border: 2px solid var(--color-white);
+    border-radius: var(--radius-full);
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: var(--color-blue);
+}
+
+::-webkit-scrollbar-corner {
+    background: var(--color-white);
+}
+
+/* Scrollbar di dalam sidebar (latar gelap) */
+.sidebar-nav::-webkit-scrollbar {
+    width: 6px;
+}
+
+.sidebar-nav::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+.sidebar-nav::-webkit-scrollbar-thumb {
+    background: rgba(255, 255, 255, 0.22);
+    border: none;
+}
+
+.sidebar-nav::-webkit-scrollbar-thumb:hover {
+    background: rgba(255, 255, 255, 0.4);
+}
+
+/* Firefox */
+@supports not selector(::-webkit-scrollbar) {
+    html {
+        scrollbar-width: thin;
+        scrollbar-color: var(--color-navy) var(--color-white);
+    }
+
+    .sidebar-nav {
+        scrollbar-width: thin;
+        scrollbar-color: rgba(255, 255, 255, 0.25) transparent;
+    }
+}
+
+/* ==========================================================================
+   Aksesibilitas gerak
+   ========================================================================== */
+
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
+
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
 }

@@ -1,0 +1,71 @@
+﻿/* ==========================================================================
+   BroSeven! Parking - Design Tokens
+   ========================================================================== */
+
+:root {
+    /* Palette utama */
+    --color-navy: #011638;
+    --color-blue: #0D21A1;
+    --color-white: #EFF0F2;
+    --color-yellow: #EEC643;
+    --color-black: #141414;
+
+    /* Turunan navy */
+    --color-navy-800: #031d4a;
+    --color-navy-700: #0a2a63;
+
+    /* Turunan blue */
+    --color-blue-700: #0a1a82;
+    --color-blue-100: #dfe3f8;
+    --color-blue-50: #eef0fb;
+
+    /* Turunan yellow */
+    --color-yellow-700: #c9a02a;
+    --color-yellow-100: #fcf3d2;
+    --color-yellow-ink: #6b5200;
+
+    /* Permukaan, border, teks */
+    --color-surface: #ffffff;
+    --color-border: #dde0e6;
+    --color-border-strong: #c4c9d3;
+    --color-text: var(--color-black);
+    --color-text-muted: #596070;
+    --color-text-soft: #8890a0;
+
+    /* Status (dipakai hemat, hanya untuk umpan balik) */
+    --color-success: #17794a;
+    --color-success-100: #dcf2e6;
+    --color-danger: #b3261e;
+    --color-danger-100: #fadedb;
+
+    /* Tipografi */
+    --font-sans: "Inter Variable", "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    --font-mono: ui-monospace, "Cascadia Mono", "SFMono-Regular", Consolas, monospace;
+
+    /* Radius */
+    --radius-sm: 8px;
+    --radius-md: 12px;
+    --radius-lg: 16px;
+    --radius-xl: 24px;
+    --radius-full: 999px;
+
+    /* Bayangan lembut (bernuansa navy) */
+    --shadow-xs: 0 1px 2px rgba(1, 22, 56, 0.06);
+    --shadow-sm: 0 2px 8px rgba(1, 22, 56, 0.07);
+    --shadow-md: 0 8px 24px rgba(1, 22, 56, 0.09);
+    --shadow-lg: 0 20px 48px rgba(1, 22, 56, 0.16);
+
+    /* Ukuran layout */
+    --sidebar-width: 264px;
+    --topbar-height: 68px;
+
+    /* Transisi */
+    --ease: cubic-bezier(0.4, 0, 0.2, 1);
+    --transition: 180ms var(--ease);
+
+    /* Lapisan (z-index) */
+    --z-topbar: 30;
+    --z-sidebar: 40;
+    --z-modal: 100;
+    --z-toast: 200;
+}

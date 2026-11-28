@@ -1,0 +1,177 @@
+﻿/* ==========================================================================
+   Karcis & Struk - pratinjau layar dan cetak
+   Mendukung kertas thermal 58mm dan 80mm.
+   ========================================================================== */
+
+/* ---------- Tampilan karcis/struk (layar dan cetak) ---------- */
+
+.receipt {
+    margin: 0 auto;
+    padding: 12px 10px;
+    background: #ffffff;
+    color: #000000;
+    font-family: var(--font-mono);
+    font-size: 11px;
+    line-height: 1.45;
+    border: 1px dashed var(--color-border-strong);
+}
+
+.receipt.thermal-58 {
+    width: 58mm;
+}
+
+.receipt.thermal-80 {
+    width: 80mm;
+    font-size: 12px;
+}
+
+.receipt-header {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 2px;
+    text-align: center;
+}
+
+.receipt-brand {
+    font-size: 1.25em;
+    font-weight: 800;
+    letter-spacing: 0.02em;
+}
+
+.receipt-title {
+    margin: 6px 0 0;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+}
+
+.receipt-divider {
+    margin: 8px 0;
+    border: none;
+    border-top: 1px dashed #000000;
+}
+
+.receipt-row {
+    display: flex;
+    justify-content: space-between;
+    gap: 8px;
+}
+
+.receipt-row > span:last-child {
+    text-align: right;
+    font-weight: 700;
+}
+
+.receipt-total {
+    font-size: 1.2em;
+    font-weight: 800;
+}
+
+.receipt-plate {
+    margin: 6px 0;
+    padding: 4px 0;
+    border: 2px solid #000000;
+    text-align: center;
+    font-size: 1.6em;
+    font-weight: 800;
+    letter-spacing: 0.1em;
+}
+
+.receipt-qr {
+    display: block;
+    width: 120px;
+    height: 120px;
+    margin: 8px auto;
+}
+
+.receipt-footer {
+    text-align: center;
+    font-size: 0.9em;
+}
+
+/* ---------- Ukuran halaman ---------- */
+
+@page {
+    size: A4;
+    margin: 12mm;
+}
+
+@page thermal58 {
+    size: 58mm auto;
+    margin: 2mm;
+}
+
+@page thermal80 {
+    size: 80mm auto;
+    margin: 3mm;
+}
+
+/* ---------- Saat mencetak ---------- */
+
+@media print {
+    html,
+    body {
+        background: #ffffff !important;
+        color: #000000 !important;
+    }
+
+    /* Sembunyikan elemen dashboard */
+    .no-print,
+    .sidebar,
+    .sidebar-backdrop,
+    .topbar,
+    .toast-stack,
+    .modal-backdrop,
+    .btn,
+    .page-header {
+        display: none !important;
+    }
+
+    .app-main {
+        margin: 0 !important;
+    }
+
+    .page-content {
+        max-width: none;
+        padding: 0 !important;
+    }
+
+    .card {
+        border: none;
+        box-shadow: none;
+    }
+
+    .receipt {
+        border: none;
+        padding: 0;
+    }
+
+    .receipt.thermal-58 {
+        page: thermal58;
+    }
+
+    .receipt.thermal-80 {
+        page: thermal80;
+    }
+
+    /*
+       Jika halaman memiliki area cetak (.print-area), hanya area itu
+       yang dicetak. Halaman cetak khusus karcis dan struk di tahap
+       berikutnya akan memakai pola ini.
+    */
+    body:has(.print-area) * {
+        visibility: hidden;
+    }
+
+    body:has(.print-area) .print-area,
+    body:has(.print-area) .print-area * {
+        visibility: visible;
+    }
+
+    body:has(.print-area) .print-area {
+        position: absolute;
+        top: 0;
+        left: 0;
+    }
+}

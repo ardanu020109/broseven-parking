@@ -8,6 +8,13 @@ const routes = [
         meta: { title: 'Beranda' },
     },
     {
+        // Halaman pengujian sistem desain. Dihapus pada Tahap 20.
+        path: '/design',
+        name: 'design',
+        component: () => import('@/pages/public/DesignSystemPage.vue'),
+        meta: { title: 'Design System' },
+    },
+    {
         path: '/:pathMatch(.*)*',
         name: 'not-found',
         component: () => import('@/pages/public/NotFoundPage.vue'),
