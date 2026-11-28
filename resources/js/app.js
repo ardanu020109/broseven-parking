@@ -5,6 +5,7 @@ import router from './router';
 import { useAuth } from './composables/useAuth';
 import './styles/main.css';
 import './styles/auth.css';
+import './styles/shell.css';
 
 const auth = useAuth();
 

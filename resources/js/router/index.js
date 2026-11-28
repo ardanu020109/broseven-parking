@@ -1,6 +1,14 @@
 import { createRouter, createWebHistory } from 'vue-router';
 import { useAuth } from '@/composables/useAuth';
 
+/** Halaman yang belum dibangun. Dihapus satu per satu pada tahap masing-masing. */
+const comingSoon = (path, name, title, stage, section = null) => ({
+    path,
+    name,
+    component: () => import('@/pages/shared/ComingSoonPage.vue'),
+    meta: { title, stage, section },
+});
+
 const routes = [
     {
         path: '/',
@@ -20,18 +28,53 @@ const routes = [
         component: () => import('@/pages/auth/RegisterPage.vue'),
         meta: { title: 'Registrasi Karyawan', guestOnly: true },
     },
+
+    // ---------- Super Admin ----------
     {
-        path: '/admin/dashboard',
-        name: 'admin.dashboard',
-        component: () => import('@/pages/superadmin/DashboardPage.vue'),
-        meta: { title: 'Dashboard Super Admin', requiresAuth: true, roles: ['super_admin'] },
+        path: '/admin',
+        component: () => import('@/layouts/AdminLayout.vue'),
+        meta: { requiresAuth: true, roles: ['super_admin'] },
+        children: [
+            { path: '', redirect: { name: 'admin.dashboard' } },
+            {
+                path: 'dashboard',
+                name: 'admin.dashboard',
+                component: () => import('@/pages/superadmin/DashboardPage.vue'),
+                meta: { title: 'Dashboard' },
+            },
+            comingSoon('pengguna', 'admin.users', 'Pengguna', '16'),
+            comingSoon('transaksi', 'admin.transactions', 'Transaksi Parkir', '15'),
+            comingSoon('laporan', 'admin.reports', 'Laporan', '18'),
+            comingSoon('aktivitas', 'admin.activity', 'Aktivitas', '16'),
+            comingSoon('pengaturan-website', 'admin.website', 'Pengaturan Website', '17', 'Pengaturan'),
+            comingSoon('akun', 'admin.account', 'Akun Saya', '16', 'Pengaturan'),
+        ],
     },
+
+    // ---------- Karyawan ----------
     {
-        path: '/karyawan/dashboard',
-        name: 'employee.dashboard',
-        component: () => import('@/pages/employee/DashboardPage.vue'),
-        meta: { title: 'Dashboard Karyawan', requiresAuth: true, roles: ['employee'] },
+        path: '/karyawan',
+        component: () => import('@/layouts/EmployeeLayout.vue'),
+        meta: { requiresAuth: true, roles: ['employee'] },
+        children: [
+            { path: '', redirect: { name: 'employee.dashboard' } },
+            {
+                path: 'dashboard',
+                name: 'employee.dashboard',
+                component: () => import('@/pages/employee/DashboardPage.vue'),
+                meta: { title: 'Dashboard' },
+            },
+            comingSoon('kendaraan-masuk', 'employee.entry', 'Kendaraan Masuk', '10-11'),
+            comingSoon('karcis', 'employee.tickets', 'Karcis Aktif', '10'),
+            comingSoon('validasi-qr', 'employee.validate', 'Validasi QR Code', '13'),
+            comingSoon('kendaraan-keluar', 'employee.exit', 'Kendaraan Keluar', '13'),
+            comingSoon('riwayat', 'employee.history', 'Riwayat Parkir', '15'),
+            comingSoon('tarif', 'employee.rates', 'Tarif Parkir', '12', 'Pengaturan'),
+            comingSoon('format-karcis', 'employee.ticket-format', 'Format Karcis', '10', 'Pengaturan'),
+            comingSoon('akun', 'employee.account', 'Akun Saya', '16', 'Pengaturan'),
+        ],
     },
+
     {
         // Halaman pengujian sistem desain. Dihapus pada Tahap 20.
         path: '/design',
@@ -79,6 +122,7 @@ router.beforeEach(async (to) => {
 
 router.afterEach((to) => {
     const appName = 'BroSeven! Parking';
+
     document.title = to.meta.title ? `${to.meta.title} | ${appName}` : appName;
 });
 

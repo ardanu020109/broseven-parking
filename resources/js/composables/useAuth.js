@@ -66,12 +66,22 @@ export function useAuth() {
         return data;
     }
 
+    /**
+     * Logout. Jika server tidak terjangkau (bukan 401/419), error dilempar
+     * dan state lokal TIDAK dihapus, karena sesi di server mungkin masih hidup.
+     */
     async function logout() {
         try {
             await api.post('/api/auth/logout');
-        } finally {
-            clear();
+        } catch (error) {
+            const status = error.response?.status;
+
+            if (status !== 401 && status !== 419) {
+                throw error;
+            }
         }
+
+        clear();
     }
 
     function clear() {

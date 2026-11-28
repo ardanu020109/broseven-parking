@@ -13,7 +13,7 @@
 - [x] Tahap 3 - CSS manual dan color palette
 - [x] Tahap 4 - Database dan migration
 - [x] Tahap 5 - Model dan relasi
-- [ ] Tahap 6 - Autentikasi dan registrasi karyawan
+- [x] Tahap 6 - Autentikasi dan registrasi karyawan
 - [ ] Tahap 7 - Role middleware
 - [ ] Tahap 8 - Dashboard super admin
 - [ ] Tahap 9 - Dashboard karyawan

@@ -3,6 +3,9 @@
 use App\Http\Controllers\Auth\AuthenticatedSessionController;
 use App\Http\Controllers\Auth\CurrentUserController;
 use App\Http\Controllers\Auth\RegisteredUserController;
+use App\Http\Controllers\Employee\SummaryController as EmployeeSummaryController;
+use App\Http\Controllers\NotificationController;
+use App\Http\Controllers\SuperAdmin\SummaryController as SuperAdminSummaryController;
 use App\Http\Middleware\EnsureAccountIsActive;
 use Illuminate\Support\Facades\Route;
 
@@ -28,6 +31,43 @@ Route::prefix('api/auth')->name('api.auth.')->group(function () {
         ->middleware(EnsureAccountIsActive::class)
         ->name('user');
 });
+
+/*
+|--------------------------------------------------------------------------
+| API Terproteksi
+|--------------------------------------------------------------------------
+| Urutan middleware: login -> akun masih aktif -> (role, per grup).
+| Pembatasan akses data yang sebenarnya ada di sini (backend), bukan hanya
+| menyembunyikan menu di frontend.
+*/
+Route::prefix('api')
+    ->middleware(['auth', EnsureAccountIsActive::class, 'throttle:120,1'])
+    ->group(function () {
+
+        // Semua pengguna yang login (hanya menyentuh notifikasi miliknya)
+        Route::get('notifications', [NotificationController::class, 'index'])
+            ->name('api.notifications.index');
+        Route::post('notifications/read-all', [NotificationController::class, 'markAllAsRead'])
+            ->name('api.notifications.read-all');
+        Route::post('notifications/{id}/read', [NotificationController::class, 'markAsRead'])
+            ->name('api.notifications.read');
+
+        // Khusus super admin
+        Route::prefix('admin')
+            ->name('api.admin.')
+            ->middleware('role:super_admin')
+            ->group(function () {
+                Route::get('summary', SuperAdminSummaryController::class)->name('summary');
+            });
+
+        // Khusus karyawan
+        Route::prefix('employee')
+            ->name('api.employee.')
+            ->middleware('role:employee')
+            ->group(function () {
+                Route::get('summary', EmployeeSummaryController::class)->name('summary');
+            });
+    });
 
 /*
 |--------------------------------------------------------------------------
