@@ -16,7 +16,7 @@
 - [x] Tahap 6 - Autentikasi dan registrasi karyawan
 - [x] Tahap 7 - Role middleware
 - [x] Tahap 8 - Dashboard super admin
-- [ ] Tahap 9 - Dashboard karyawan
+- [x] Tahap 9 - Dashboard karyawan
 - [ ] Tahap 10 - Karcis dan QR Code
 - [ ] Tahap 11 - Kendaraan masuk
 - [ ] Tahap 12 - Perhitungan biaya

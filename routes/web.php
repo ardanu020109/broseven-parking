@@ -5,6 +5,8 @@ use App\Http\Controllers\Auth\CurrentUserController;
 use App\Http\Controllers\Auth\RegisteredUserController;
 use App\Http\Controllers\Employee\DashboardController as EmployeeDashboardController;
 use App\Http\Controllers\Employee\SummaryController as EmployeeSummaryController;
+use App\Http\Controllers\Employee\TicketController as EmployeeTicketController;
+use App\Http\Controllers\Employee\TicketFormatController as EmployeeTicketFormatController;
 use App\Http\Controllers\NotificationController;
 use App\Http\Controllers\SuperAdmin\DashboardController as SuperAdminDashboardController;
 use App\Http\Controllers\SuperAdmin\SummaryController as SuperAdminSummaryController;
@@ -70,6 +72,19 @@ Route::prefix('api')
             ->group(function () {
                 Route::get('summary', EmployeeSummaryController::class)->name('summary');
                 Route::get('dashboard', EmployeeDashboardController::class)->name('dashboard');
+
+                // Format nomor karcis (berlaku global untuk semua karyawan)
+                Route::get('ticket-format', [EmployeeTicketFormatController::class, 'show'])
+                    ->name('ticket-format.show');
+                Route::put('ticket-format', [EmployeeTicketFormatController::class, 'update'])
+                    ->name('ticket-format.update');
+
+                // Karcis milik karyawan yang sedang login
+                Route::get('tickets', [EmployeeTicketController::class, 'index'])
+                    ->name('tickets.index');
+                Route::get('tickets/{id}', [EmployeeTicketController::class, 'show'])
+                    ->whereNumber('id')
+                    ->name('tickets.show');
             });
     });
 

@@ -220,7 +220,7 @@ class DemoDataSeeder extends Seeder
 
         $ticket = new ParkingTransaction([
             'ticket_number' => sprintf('DEMO%05d', $this->sequence),
-            'qr_token' => hash('sha256', 'demo-' . $this->sequence),
+            'qr_token' => bin2hex(random_bytes(24)),
             'location_id' => $location?->id,
             'employee_id' => $employee->id,
             'plate_number' => $this->plate($this->sequence),

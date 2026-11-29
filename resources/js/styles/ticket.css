@@ -1,0 +1,142 @@
+/* ==========================================================================
+   Karcis: pencarian, modal, QR Code, halaman format nomor
+   ========================================================================== */
+
+.toolbar-search {
+    width: 100%;
+    max-width: 340px;
+}
+
+/* ---------- Modal (ukuran) ---------- */
+
+.modal--sm {
+    width: min(420px, 100%);
+}
+
+.modal--md {
+    width: min(500px, 100%);
+}
+
+.modal--lg {
+    width: min(760px, 100%);
+}
+
+.modal-header--between {
+    justify-content: space-between;
+}
+
+/* ---------- Karcis digital ---------- */
+
+.ticket-meta {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 8px;
+    margin-bottom: 14px;
+}
+
+.ticket-modal-body {
+    display: flex;
+    justify-content: center;
+    padding: 4px 0 8px;
+}
+
+.ticket-modal-body .receipt {
+    max-width: 100%;
+    border-radius: var(--radius-sm);
+    box-shadow: var(--shadow-sm);
+}
+
+.receipt-qr-wrap {
+    display: flex;
+    justify-content: center;
+    margin: 8px 0;
+}
+
+.qr-code {
+    display: block;
+    background: #ffffff;
+}
+
+.qr-skeleton {
+    border-radius: var(--radius-sm);
+}
+
+.qr-fallback {
+    display: grid;
+    place-items: center;
+    border: 1px dashed var(--color-danger);
+    color: var(--color-danger);
+    font-family: var(--font-sans);
+    font-size: 0.78rem;
+    text-align: center;
+}
+
+/* ---------- Pagination ---------- */
+
+.page-gap {
+    display: inline-grid;
+    place-items: center;
+    min-width: 24px;
+    color: var(--color-text-soft);
+}
+
+/* ---------- Halaman format karcis ---------- */
+
+.format-layout {
+    align-items: start;
+}
+
+.example-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.example-chip {
+    padding: 10px 14px;
+    border: 1px solid var(--color-blue-100);
+    border-radius: var(--radius-md);
+    background: var(--color-blue-50);
+    color: var(--color-navy);
+    font-family: var(--font-mono);
+    font-size: 0.95rem;
+    font-weight: 700;
+    letter-spacing: 0.02em;
+}
+
+.info-rows {
+    display: grid;
+    margin: 0;
+}
+
+.info-rows > div {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 6px 16px;
+    padding: 12px 0;
+    border-bottom: 1px solid var(--color-border);
+}
+
+.info-rows > div:first-child {
+    padding-top: 0;
+}
+
+.info-rows > div:last-child {
+    padding-bottom: 0;
+    border-bottom: none;
+}
+
+.info-rows dt {
+    color: var(--color-text-muted);
+    font-size: 0.86rem;
+}
+
+.info-rows dd {
+    margin: 0;
+    color: var(--color-navy);
+    font-weight: 700;
+    font-size: 0.92rem;
+}

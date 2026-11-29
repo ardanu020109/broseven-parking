@@ -8,6 +8,7 @@ import './styles/auth.css';
 import './styles/shell.css';
 import './styles/dashboard.css';
 import './styles/employee.css';
+import './styles/ticket.css';
 
 const auth = useAuth();
 
