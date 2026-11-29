@@ -1,0 +1,112 @@
+/* ==========================================================================
+   Dashboard karyawan: aksi cepat dan penanda durasi
+   ========================================================================== */
+
+.quick-grid {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 14px;
+}
+
+.quick-action {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 12px;
+    min-width: 0;
+    padding: 18px;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-lg);
+    background: var(--color-surface);
+    color: var(--color-navy);
+    text-decoration: none;
+    box-shadow: var(--shadow-xs);
+    transition: transform var(--transition), box-shadow var(--transition),
+        border-color var(--transition);
+}
+
+.quick-action:hover {
+    transform: translateY(-3px);
+    border-color: var(--color-blue-100);
+    box-shadow: var(--shadow-md);
+    color: var(--color-navy);
+}
+
+.quick-icon {
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    border-radius: 12px;
+    background: var(--color-blue-50);
+    color: var(--color-blue);
+}
+
+.quick-title {
+    margin: 0;
+    font-size: 0.98rem;
+    font-weight: 700;
+}
+
+.quick-desc {
+    margin: 2px 0 0;
+    color: var(--color-text-muted);
+    font-size: 0.8rem;
+    line-height: 1.4;
+}
+
+.quick-action--primary {
+    border-color: transparent;
+    background: linear-gradient(135deg, var(--color-blue) 0%, var(--color-navy) 100%);
+    color: #ffffff;
+    box-shadow: 0 10px 24px rgba(13, 33, 161, 0.32);
+}
+
+.quick-action--primary:hover {
+    border-color: transparent;
+    color: #ffffff;
+}
+
+.quick-action--primary .quick-icon {
+    background: var(--color-yellow);
+    color: var(--color-navy);
+}
+
+.quick-action--primary .quick-desc {
+    color: rgba(255, 255, 255, 0.78);
+}
+
+.duration-long {
+    color: var(--color-yellow-ink);
+    font-weight: 700;
+}
+
+.table-note {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 12px 22px;
+    border-top: 1px solid var(--color-border);
+    color: var(--color-text-muted);
+    font-size: 0.84rem;
+}
+
+@media (max-width: 1280px) {
+    .quick-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 720px) {
+    .quick-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 420px) {
+    .quick-grid {
+        grid-template-columns: 1fr;
+    }
+}

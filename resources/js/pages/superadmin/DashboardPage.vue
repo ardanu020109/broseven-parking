@@ -358,7 +358,7 @@ onBeforeUnmount(() => clearInterval(timer));
                                     <th>Karyawan</th>
                                     <th>Login Terakhir</th>
                                     <th class="cell-right">Parkir</th>
-                                    <th class="cell-right">Transaksi</th>
+                                    <th class="cell-right">Karcis</th>
                                     <th class="cell-right">Pendapatan</th>
                                 </tr>
                             </thead>

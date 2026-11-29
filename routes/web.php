@@ -3,6 +3,7 @@
 use App\Http\Controllers\Auth\AuthenticatedSessionController;
 use App\Http\Controllers\Auth\CurrentUserController;
 use App\Http\Controllers\Auth\RegisteredUserController;
+use App\Http\Controllers\Employee\DashboardController as EmployeeDashboardController;
 use App\Http\Controllers\Employee\SummaryController as EmployeeSummaryController;
 use App\Http\Controllers\NotificationController;
 use App\Http\Controllers\SuperAdmin\DashboardController as SuperAdminDashboardController;
@@ -68,6 +69,7 @@ Route::prefix('api')
             ->middleware('role:employee')
             ->group(function () {
                 Route::get('summary', EmployeeSummaryController::class)->name('summary');
+                Route::get('dashboard', EmployeeDashboardController::class)->name('dashboard');
             });
     });
 
