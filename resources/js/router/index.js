@@ -64,7 +64,12 @@ const routes = [
                 component: () => import('@/pages/employee/DashboardPage.vue'),
                 meta: { title: 'Dashboard' },
             },
-            comingSoon('kendaraan-masuk', 'employee.entry', 'Kendaraan Masuk', '11'),
+            {
+                path: 'kendaraan-masuk',
+                name: 'employee.entry',
+                component: () => import('@/pages/employee/EntryPage.vue'),
+                meta: { title: 'Kendaraan Masuk' },
+            },
             {
                 path: 'karcis',
                 name: 'employee.tickets',

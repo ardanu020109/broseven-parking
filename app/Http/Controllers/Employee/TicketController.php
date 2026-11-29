@@ -3,9 +3,8 @@
 namespace App\Http\Controllers\Employee;
 
 use App\Http\Controllers\Controller;
-use App\Models\ParkingSetting;
+use App\Http\Resources\TicketDetailResource;
 use App\Models\ParkingTransaction;
-use App\Services\TicketService;
 use Carbon\CarbonInterface;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
@@ -13,8 +12,6 @@ use Illuminate\Http\Request;
 class TicketController extends Controller
 {
     private const PER_PAGE = 10;
-
-    private const DEFAULT_FOOTER = 'Simpan karcis ini. Karcis hilang dapat dikenakan denda sesuai ketentuan.';
 
     /** Daftar karcis AKTIF milik karyawan yang login (yang paling lama parkir di atas). */
     public function index(Request $request): JsonResponse
@@ -53,10 +50,9 @@ class TicketController extends Controller
      * Detail satu karcis, termasuk isi QR. Hanya pemilik karcis yang boleh melihatnya.
      * Karcis milik orang lain dijawab 404 (tidak membocorkan bahwa karcis itu ada).
      */
-    public function show(Request $request, string $id, TicketService $tickets): JsonResponse
+    public function show(Request $request, string $id): JsonResponse
     {
         $ticket = ParkingTransaction::query()
-            ->with(['location:id,name,address,phone', 'employee:id,name'])
             ->where('employee_id', $request->user()->id)
             ->whereKey((int) $id)
             ->first();
@@ -66,32 +62,7 @@ class TicketController extends Controller
         }
 
         return response()->json([
-            'ticket' => [
-                'id' => $ticket->id,
-                'ticket_number' => $ticket->ticket_number,
-                'qr_payload' => $tickets->qrPayload($ticket->qr_token),
-                'plate_number' => $ticket->plate_number,
-                'vehicle_type' => $ticket->vehicle_type,
-                'vehicle_type_label' => $ticket->vehicle_type_label,
-                'vehicle_note' => $ticket->vehicle_note,
-                'entry_at' => $ticket->entry_at?->toIso8601String(),
-                'exit_at' => $ticket->exit_at?->toIso8601String(),
-                'ticket_status' => $ticket->ticket_status,
-                'payment_status' => $ticket->payment_status,
-                'employee_name' => $ticket->employee?->name,
-                'location' => $ticket->location ? [
-                    'name' => $ticket->location->name,
-                    'address' => $ticket->location->address,
-                    'phone' => $ticket->location->phone,
-                ] : null,
-                'rate' => [
-                    'per_hour' => $ticket->rate_per_hour,
-                    'minimum_fee' => $ticket->minimum_fee,
-                    'grace_period_minutes' => $ticket->grace_period_minutes,
-                    'rounding_minutes' => $ticket->rounding_minutes,
-                ],
-                'footer_note' => (string) ParkingSetting::getValue('receipt_footer_note', self::DEFAULT_FOOTER),
-            ],
+            'ticket' => (new TicketDetailResource($ticket))->resolve(),
         ]);
     }
 

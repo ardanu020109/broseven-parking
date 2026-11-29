@@ -4,6 +4,7 @@ use App\Http\Controllers\Auth\AuthenticatedSessionController;
 use App\Http\Controllers\Auth\CurrentUserController;
 use App\Http\Controllers\Auth\RegisteredUserController;
 use App\Http\Controllers\Employee\DashboardController as EmployeeDashboardController;
+use App\Http\Controllers\Employee\EntryController as EmployeeEntryController;
 use App\Http\Controllers\Employee\SummaryController as EmployeeSummaryController;
 use App\Http\Controllers\Employee\TicketController as EmployeeTicketController;
 use App\Http\Controllers\Employee\TicketFormatController as EmployeeTicketFormatController;
@@ -78,6 +79,13 @@ Route::prefix('api')
                     ->name('ticket-format.show');
                 Route::put('ticket-format', [EmployeeTicketFormatController::class, 'update'])
                     ->name('ticket-format.update');
+
+                // Kendaraan masuk dan penerbitan karcis
+                Route::get('entry-options', [EmployeeEntryController::class, 'options'])
+                    ->name('entries.options');
+                Route::post('entries', [EmployeeEntryController::class, 'store'])
+                    ->middleware('throttle:30,1,entries')
+                    ->name('entries.store');
 
                 // Karcis milik karyawan yang sedang login
                 Route::get('tickets', [EmployeeTicketController::class, 'index'])

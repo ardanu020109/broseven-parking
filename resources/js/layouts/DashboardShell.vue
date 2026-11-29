@@ -89,12 +89,15 @@ onMounted(() => {
 
     window.addEventListener('keydown', onKeydown);
     window.addEventListener('resize', onResize);
+    // Dipicu halaman lain (misalnya setelah karcis terbit) agar badge langsung diperbarui.
+    window.addEventListener('summary:refresh', loadSummary);
 });
 
 onBeforeUnmount(() => {
     clearInterval(summaryTimer);
     window.removeEventListener('keydown', onKeydown);
     window.removeEventListener('resize', onResize);
+    window.removeEventListener('summary:refresh', loadSummary);
     document.body.style.overflow = '';
 });
 </script>

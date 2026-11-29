@@ -9,6 +9,7 @@ import './styles/shell.css';
 import './styles/dashboard.css';
 import './styles/employee.css';
 import './styles/ticket.css';
+import './styles/entry.css';
 
 const auth = useAuth();
 
