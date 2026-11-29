@@ -6,6 +6,7 @@ import { useAuth } from './composables/useAuth';
 import './styles/main.css';
 import './styles/auth.css';
 import './styles/shell.css';
+import './styles/dashboard.css';
 
 const auth = useAuth();
 

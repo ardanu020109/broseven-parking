@@ -14,7 +14,7 @@
 - [x] Tahap 4 - Database dan migration
 - [x] Tahap 5 - Model dan relasi
 - [x] Tahap 6 - Autentikasi dan registrasi karyawan
-- [ ] Tahap 7 - Role middleware
+- [x] Tahap 7 - Role middleware
 - [ ] Tahap 8 - Dashboard super admin
 - [ ] Tahap 9 - Dashboard karyawan
 - [ ] Tahap 10 - Karcis dan QR Code

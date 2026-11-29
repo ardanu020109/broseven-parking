@@ -25,6 +25,8 @@ function toParts(value) {
     );
 }
 
+const ISO_DATE = /^(\d{4})-(\d{2})-(\d{2})/;
+
 export function useDateFormat() {
     /** dd/mm/yyyy */
     const formatDate = (value) => {
@@ -52,5 +54,17 @@ export function useDateFormat() {
         return p ? `${p.year}-${p.month}-${p.day}` : '';
     };
 
-    return { formatDate, formatDateTime, formatTime, toIsoDate };
+    /** Tanggal murni dari API: "2026-11-28" -> "28/11/2026" (tanpa konversi zona waktu). */
+    const formatIsoDate = (value) => {
+        const match = ISO_DATE.exec(String(value ?? ''));
+        return match ? `${match[3]}/${match[2]}/${match[1]}` : '-';
+    };
+
+    /** Label singkat sumbu grafik: "2026-11-28" -> "28/11". */
+    const formatDayMonth = (value) => {
+        const match = ISO_DATE.exec(String(value ?? ''));
+        return match ? `${match[3]}/${match[2]}` : '';
+    };
+
+    return { formatDate, formatDateTime, formatTime, toIsoDate, formatIsoDate, formatDayMonth };
 }

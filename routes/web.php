@@ -5,6 +5,7 @@ use App\Http\Controllers\Auth\CurrentUserController;
 use App\Http\Controllers\Auth\RegisteredUserController;
 use App\Http\Controllers\Employee\SummaryController as EmployeeSummaryController;
 use App\Http\Controllers\NotificationController;
+use App\Http\Controllers\SuperAdmin\DashboardController as SuperAdminDashboardController;
 use App\Http\Controllers\SuperAdmin\SummaryController as SuperAdminSummaryController;
 use App\Http\Middleware\EnsureAccountIsActive;
 use Illuminate\Support\Facades\Route;
@@ -58,6 +59,7 @@ Route::prefix('api')
             ->middleware('role:super_admin')
             ->group(function () {
                 Route::get('summary', SuperAdminSummaryController::class)->name('summary');
+                Route::get('dashboard', SuperAdminDashboardController::class)->name('dashboard');
             });
 
         // Khusus karyawan
