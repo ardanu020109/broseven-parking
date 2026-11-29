@@ -18,7 +18,7 @@
 - [x] Tahap 8 - Dashboard super admin
 - [x] Tahap 9 - Dashboard karyawan
 - [x] Tahap 10 - Karcis dan QR Code
-- [ ] Tahap 11 - Kendaraan masuk
+- [x] Tahap 11 - Kendaraan masuk
 - [ ] Tahap 12 - Perhitungan biaya
 - [ ] Tahap 13 - Validasi QR dan pembayaran
 - [ ] Tahap 14 - Cetak karcis dan struk

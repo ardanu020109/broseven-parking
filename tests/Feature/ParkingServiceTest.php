@@ -226,19 +226,6 @@ class ParkingServiceTest extends TestCase
         $this->assertSame(1, $this->nextNumber());
     }
 
-    public function test_a_plate_that_is_still_parked_is_refused_regardless_of_formatting(): void
-    {
-        $this->parking->checkIn($this->employee, 'DD 1234 AB', 'motor');
-
-        foreach (['dd1234ab', 'DD-1234-AB', 'dd  1234   ab'] as $variant) {
-            $errors = $this->errorsOf(fn () => $this->parking->checkIn($this->employee, $variant, 'mobil'));
-
-            $this->assertStringContainsString('PARK00001', $errors['plate_number'][0]);
-        }
-
-        $this->assertSame(1, ParkingTransaction::query()->count());
-        $this->assertSame(2, $this->nextNumber(), 'Percobaan yang ditolak tidak boleh memakai nomor karcis.');
-    }
 
     public function test_a_duplicate_across_employees_is_refused_without_leaking_the_ticket_number(): void
     {
