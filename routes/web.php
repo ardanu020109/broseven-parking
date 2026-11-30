@@ -3,8 +3,12 @@
 use App\Http\Controllers\Auth\AuthenticatedSessionController;
 use App\Http\Controllers\Auth\CurrentUserController;
 use App\Http\Controllers\Auth\RegisteredUserController;
+use App\Http\Controllers\Employee\CheckoutController as EmployeeCheckoutController;
 use App\Http\Controllers\Employee\DashboardController as EmployeeDashboardController;
 use App\Http\Controllers\Employee\EntryController as EmployeeEntryController;
+use App\Http\Controllers\Employee\FeeController as EmployeeFeeController;
+use App\Http\Controllers\Employee\PaymentController as EmployeePaymentController;
+use App\Http\Controllers\Employee\RateController as EmployeeRateController;
 use App\Http\Controllers\Employee\SummaryController as EmployeeSummaryController;
 use App\Http\Controllers\Employee\TicketController as EmployeeTicketController;
 use App\Http\Controllers\Employee\TicketFormatController as EmployeeTicketFormatController;
@@ -87,12 +91,47 @@ Route::prefix('api')
                     ->middleware('throttle:30,1,entries')
                     ->name('entries.store');
 
+                // Tarif parkir (versi tarif, jadwal, riwayat)
+                Route::get('rates', [EmployeeRateController::class, 'index'])
+                    ->name('rates.index');
+                Route::get('rates/history', [EmployeeRateController::class, 'history'])
+                    ->name('rates.history');
+                Route::put('rates/{vehicleType}', [EmployeeRateController::class, 'update'])
+                    ->middleware('throttle:20,1,rates')
+                    ->name('rates.update');
+                Route::delete('rates/{vehicleType}/pending', [EmployeeRateController::class, 'cancelPending'])
+                    ->middleware('throttle:20,1,rates')
+                    ->name('rates.pending.cancel');
+
+                // Perhitungan biaya
+                Route::post('fee-simulation', [EmployeeFeeController::class, 'simulate'])
+                    ->middleware('throttle:60,1,fees')
+                    ->name('fees.simulate');
+
+                // Kendaraan keluar: pemeriksaan karcis (QR atau pilihan daftar) dan pembayaran
+                Route::post('checkout/scan', [EmployeeCheckoutController::class, 'scan'])
+                    ->middleware('throttle:60,1,checkout')
+                    ->name('checkout.scan');
+                Route::get('checkout/tickets/{id}', [EmployeeCheckoutController::class, 'ticket'])
+                    ->whereNumber('id')
+                    ->middleware('throttle:60,1,checkout')
+                    ->name('checkout.ticket');
+                Route::post('payments', [EmployeePaymentController::class, 'store'])
+                    ->middleware('throttle:30,1,payments')
+                    ->name('payments.store');
+                Route::get('payments/{id}', [EmployeePaymentController::class, 'show'])
+                    ->whereNumber('id')
+                    ->name('payments.show');
+
                 // Karcis milik karyawan yang sedang login
                 Route::get('tickets', [EmployeeTicketController::class, 'index'])
                     ->name('tickets.index');
                 Route::get('tickets/{id}', [EmployeeTicketController::class, 'show'])
                     ->whereNumber('id')
                     ->name('tickets.show');
+                Route::get('tickets/{id}/fee', [EmployeeFeeController::class, 'ticket'])
+                    ->whereNumber('id')
+                    ->name('tickets.fee');
             });
     });
 

@@ -2,10 +2,12 @@
 import { computed, onBeforeUnmount, onMounted, ref, watch } from 'vue';
 import { Car, Eye, Inbox, RefreshCw, Search, TriangleAlert } from 'lucide-vue-next';
 import AlertBox from '@/components/AlertBox.vue';
+import FeeBreakdown from '@/components/FeeBreakdown.vue';
 import Modal from '@/components/Modal.vue';
 import Pagination from '@/components/Pagination.vue';
 import StatusBadge from '@/components/StatusBadge.vue';
 import TicketCard from '@/components/TicketCard.vue';
+import { fetchTicketFee } from '@/services/fees';
 import { fetchActiveTickets, fetchTicket } from '@/services/tickets';
 import { useCurrency } from '@/composables/useCurrency';
 import { useDateFormat } from '@/composables/useDateFormat';
@@ -33,8 +35,13 @@ const detail = ref(null);
 const detailLoading = ref(false);
 const detailError = ref('');
 
+const fee = ref(null);
+const feeLoading = ref(false);
+const feeError = ref('');
+
 let requestId = 0;
 let detailRequest = 0;
+let feeRequest = 0;
 let selectedId = null;
 let debounce = null;
 
@@ -140,18 +147,48 @@ async function loadDetail() {
     }
 }
 
+async function loadFee() {
+    const id = ++feeRequest;
+
+    feeLoading.value = true;
+    feeError.value = '';
+    fee.value = null;
+
+    try {
+        const result = await fetchTicketFee(selectedId);
+
+        if (id !== feeRequest) return;
+
+        fee.value = result;
+    } catch (err) {
+        if (id !== feeRequest) return;
+
+        feeError.value =
+            err.response?.status === 404
+                ? 'Perkiraan biaya tidak tersedia karena karcis sudah tidak aktif.'
+                : 'Perkiraan biaya gagal dimuat.';
+    } finally {
+        if (id === feeRequest) {
+            feeLoading.value = false;
+        }
+    }
+}
+
 async function openTicket(row) {
     selectedId = row.id;
     detail.value = null;
+    fee.value = null;
     modalOpen.value = true;
 
-    await loadDetail();
+    await Promise.all([loadDetail(), loadFee()]);
 }
 
 /** Abaikan respons yang datang terlambat setelah modal ditutup. */
 function onModalClose() {
     detailRequest++;
+    feeRequest++;
     detailLoading.value = false;
+    feeLoading.value = false;
 }
 
 onMounted(load);
@@ -163,7 +200,7 @@ onBeforeUnmount(() => clearTimeout(debounce));
         <div class="page-header">
             <div>
                 <h1 class="page-title">Karcis Aktif</h1>
-                <p class="page-subtitle">Kendaraan yang Anda catat masuk dan belum keluar. Buka karcis untuk melihat QR Code.</p>
+                <p class="page-subtitle">Kendaraan yang Anda catat masuk dan belum keluar. Buka karcis untuk melihat QR Code dan perkiraan biaya.</p>
             </div>
 
             <div class="page-actions">
@@ -236,6 +273,7 @@ onBeforeUnmount(() => clearTimeout(debounce));
                                 <th>Waktu Masuk</th>
                                 <th>Durasi</th>
                                 <th class="cell-right">Tarif</th>
+                                <th class="cell-right">Estimasi Biaya</th>
                                 <th class="cell-right">Aksi</th>
                             </tr>
                         </thead>
@@ -252,6 +290,7 @@ onBeforeUnmount(() => clearTimeout(debounce));
                                     {{ formatDuration(row.duration_minutes) }}
                                 </td>
                                 <td class="cell-right cell-nowrap">{{ formatRupiah(row.rate_per_hour) }}/jam</td>
+                                <td class="cell-right cell-nowrap fw-600">{{ formatRupiah(row.estimated_fee) }}</td>
                                 <td class="cell-right">
                                     <button type="button" class="btn btn-secondary btn-sm" @click="openTicket(row)">
                                         <Eye :size="16" /> Lihat Karcis
@@ -260,6 +299,10 @@ onBeforeUnmount(() => clearTimeout(debounce));
                             </tr>
                         </tbody>
                     </table>
+                </div>
+
+                <div class="table-note">
+                    <span>Estimasi biaya dihitung saat data dimuat, memakai tarif yang berlaku saat kendaraan masuk.</span>
                 </div>
 
                 <Pagination :meta="meta" :disabled="refreshing" @change="changePage" />
@@ -287,6 +330,25 @@ onBeforeUnmount(() => clearTimeout(debounce));
 
                 <div class="ticket-modal-body">
                     <TicketCard :ticket="detail" />
+                </div>
+
+                <div class="ticket-fee">
+                    <div v-if="feeLoading" class="skel-stack">
+                        <span class="skeleton"></span>
+                        <span class="skeleton skeleton--short"></span>
+                    </div>
+
+                    <FeeBreakdown
+                        v-else-if="fee"
+                        :fee="fee"
+                        title="Perkiraan Biaya Saat Ini"
+                        exit-label="Waktu keluar (sekarang)"
+                    />
+
+                    <p v-else-if="feeError" class="text-muted text-sm" style="margin: 0">
+                        {{ feeError }}
+                        <button type="button" class="btn btn-ghost btn-sm" @click="loadFee">Coba lagi</button>
+                    </p>
                 </div>
             </template>
 

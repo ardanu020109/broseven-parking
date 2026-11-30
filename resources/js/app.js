@@ -10,6 +10,8 @@ import './styles/dashboard.css';
 import './styles/employee.css';
 import './styles/ticket.css';
 import './styles/entry.css';
+import './styles/rates.css';
+import './styles/checkout.css';
 
 const auth = useAuth();
 

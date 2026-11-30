@@ -5,6 +5,7 @@ namespace App\Http\Controllers\Employee;
 use App\Http\Controllers\Controller;
 use App\Http\Resources\TicketDetailResource;
 use App\Models\ParkingTransaction;
+use App\Services\ParkingFeeService;
 use Carbon\CarbonInterface;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
@@ -14,7 +15,7 @@ class TicketController extends Controller
     private const PER_PAGE = 10;
 
     /** Daftar karcis AKTIF milik karyawan yang login (yang paling lama parkir di atas). */
-    public function index(Request $request): JsonResponse
+    public function index(Request $request, ParkingFeeService $fees): JsonResponse
     {
         $validated = $request->validate([
             'search' => ['nullable', 'string', 'max:50'],
@@ -33,7 +34,7 @@ class TicketController extends Controller
 
         return response()->json([
             'items' => $paginator->getCollection()
-                ->map(fn (ParkingTransaction $t) => $this->summary($t, $now))
+                ->map(fn (ParkingTransaction $t) => $this->summary($t, $now, $fees))
                 ->values(),
             'meta' => [
                 'current_page' => $paginator->currentPage(),
@@ -67,7 +68,7 @@ class TicketController extends Controller
     }
 
     /** @return array<string, mixed> Ringkasan untuk daftar. Sengaja tanpa token QR. */
-    private function summary(ParkingTransaction $t, CarbonInterface $now): array
+    private function summary(ParkingTransaction $t, CarbonInterface $now, ParkingFeeService $fees): array
     {
         return [
             'id' => $t->id,
@@ -78,6 +79,7 @@ class TicketController extends Controller
             'entry_at' => $t->entry_at?->toIso8601String(),
             'duration_minutes' => max(0, intdiv($now->getTimestamp() - $t->entry_at->getTimestamp(), 60)),
             'rate_per_hour' => $t->rate_per_hour,
+            'estimated_fee' => $fees->forTransaction($t, $now)['total_fee'],
             'ticket_status' => $t->ticket_status,
             'payment_status' => $t->payment_status,
         ];

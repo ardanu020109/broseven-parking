@@ -3,9 +3,11 @@
 namespace App\Services;
 
 use App\Models\ActivityLog;
+use App\Models\ParkingPayment;
 use App\Models\ParkingTransaction;
 use App\Models\TicketSequence;
 use App\Models\User;
+use Closure;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Validation\ValidationException;
 use LogicException;
@@ -72,7 +74,7 @@ class TicketService
     }
 
     /* ----------------------------------------------------------------
-     | Nomor karcis
+     | Nomor karcis dan nomor pembayaran
      | ---------------------------------------------------------------- */
 
     /**
@@ -85,28 +87,25 @@ class TicketService
      */
     public function nextTicketNumber(): string
     {
-        if (DB::transactionLevel() < 1) {
-            throw new LogicException(
-                'nextTicketNumber() harus dipanggil di dalam DB::transaction() agar kunci nomor bertahan sampai karcis tersimpan.'
-            );
-        }
-
-        $sequence = $this->lockedSequence(TicketSequence::NAME_TICKET);
-
-        for ($skipped = 0; $skipped <= self::MAX_SKIPPED; $skipped++) {
-            $candidate = $sequence->formatNumber($sequence->next_number);
-            $sequence->next_number = $sequence->next_number + 1;
-
-            // Pengaman jika format diubah sehingga nomor bertabrakan dengan karcis lama.
-            if (! ParkingTransaction::query()->where('ticket_number', $candidate)->exists()) {
-                $sequence->save();
-
-                return $candidate;
-            }
-        }
-
-        throw new RuntimeException(
+        return $this->claimNumber(
+            'nextTicketNumber',
+            TicketSequence::NAME_TICKET,
+            fn (string $candidate) => ParkingTransaction::query()->where('ticket_number', $candidate)->exists(),
             'Terlalu banyak nomor karcis yang bertabrakan. Periksa pengaturan format nomor karcis.'
+        );
+    }
+
+    /**
+     * Mengambil nomor transaksi pembayaran berikutnya (contoh: TRX000001).
+     * Aturannya sama dengan nomor karcis: wajib di dalam transaksi database.
+     */
+    public function nextPaymentNumber(): string
+    {
+        return $this->claimNumber(
+            'nextPaymentNumber',
+            TicketSequence::NAME_PAYMENT,
+            fn (string $candidate) => ParkingPayment::query()->where('payment_number', $candidate)->exists(),
+            'Terlalu banyak nomor pembayaran yang bertabrakan. Periksa data nomor transaksi.'
         );
     }
 
@@ -191,23 +190,52 @@ class TicketService
      | Internal
      | ---------------------------------------------------------------- */
 
-    /** Mengunci baris penghitung. Baris dibuat dulu jika seeder belum dijalankan. */
-    private function lockedSequence(string $name): TicketSequence
+    /**
+     * Mengklaim nomor berikutnya dari penghitung yang dikunci.
+     *
+     * @param  Closure(string): bool  $isTaken  apakah nomor kandidat sudah dipakai
+     */
+    private function claimNumber(string $method, string $name, Closure $isTaken, string $failure): string
     {
-        $find = fn () => TicketSequence::query()->where('name', $name)->lockForUpdate()->first();
-
-        $sequence = $find();
-
-        if ($sequence !== null) {
-            return $sequence;
+        if (DB::transactionLevel() < 1) {
+            throw new LogicException(
+                "{$method}() harus dipanggil di dalam DB::transaction() agar kunci nomor bertahan sampai data tersimpan."
+            );
         }
 
-        $defaults = self::DEFAULTS[$name] ?? throw new RuntimeException("Penomoran '{$name}' tidak dikenal.");
+        $sequence = $this->lockedSequence($name);
 
-        DB::table('ticket_sequences')->insertOrIgnore([
-            $defaults + ['name' => $name, 'created_at' => now(), 'updated_at' => now()],
-        ]);
+        for ($skipped = 0; $skipped <= self::MAX_SKIPPED; $skipped++) {
+            $candidate = $sequence->formatNumber($sequence->next_number);
+            $sequence->next_number = $sequence->next_number + 1;
 
-        return $find() ?? throw new RuntimeException("Penghitung nomor '{$name}' tidak dapat dibuat.");
+            // Pengaman jika format diubah sehingga nomor bertabrakan dengan data lama.
+            if (! $isTaken($candidate)) {
+                $sequence->save();
+
+                return $candidate;
+            }
+        }
+
+        throw new RuntimeException($failure);
+    }
+
+    /**
+     * Mengunci baris penghitung. Jika belum ada, baris dibuat dulu TANPA kunci:
+     * membaca-dengan-kunci baris yang belum ada memicu gap lock, dan dua proses
+     * yang sama-sama menyisipkan bisa saling buntu (deadlock).
+     */
+    private function lockedSequence(string $name): TicketSequence
+    {
+        if (! TicketSequence::query()->where('name', $name)->exists()) {
+            $defaults = self::DEFAULTS[$name] ?? throw new RuntimeException("Penomoran '{$name}' tidak dikenal.");
+
+            DB::table('ticket_sequences')->insertOrIgnore([
+                $defaults + ['name' => $name, 'created_at' => now(), 'updated_at' => now()],
+            ]);
+        }
+
+        return TicketSequence::query()->where('name', $name)->lockForUpdate()->first()
+            ?? throw new RuntimeException("Penghitung nomor '{$name}' tidak dapat dibuat.");
     }
 }

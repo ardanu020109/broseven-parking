@@ -65,7 +65,7 @@ function rateNotes(rate) {
     const notes = [];
 
     if (rate.minimum_fee > 0) notes.push(`Minimum ${formatRupiah(rate.minimum_fee)}`);
-    if (rate.grace_period_minutes > 0) notes.push(`Toleransi ${rate.grace_period_minutes} menit`);
+    if (rate.grace_period_minutes > 0) notes.push(`Gratis sampai ${rate.grace_period_minutes} menit`);
 
     notes.push(rate.rounding_minutes === 60 ? 'Dibulatkan per jam' : `Dibulatkan per ${rate.rounding_minutes} menit`);
 
