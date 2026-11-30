@@ -8,6 +8,7 @@ use App\Http\Controllers\Employee\DashboardController as EmployeeDashboardContro
 use App\Http\Controllers\Employee\EntryController as EmployeeEntryController;
 use App\Http\Controllers\Employee\FeeController as EmployeeFeeController;
 use App\Http\Controllers\Employee\PaymentController as EmployeePaymentController;
+use App\Http\Controllers\Employee\PrintController as EmployeePrintController;
 use App\Http\Controllers\Employee\RateController as EmployeeRateController;
 use App\Http\Controllers\Employee\SummaryController as EmployeeSummaryController;
 use App\Http\Controllers\Employee\TicketController as EmployeeTicketController;
@@ -122,6 +123,13 @@ Route::prefix('api')
                 Route::get('payments/{id}', [EmployeePaymentController::class, 'show'])
                     ->whereNumber('id')
                     ->name('payments.show');
+
+                // Cetak karcis dan struk (pengaturan bawaan dan pencatatan cetak)
+                Route::get('print-settings', [EmployeePrintController::class, 'settings'])
+                    ->name('print.settings');
+                Route::post('prints', [EmployeePrintController::class, 'store'])
+                    ->middleware('throttle:60,1,prints')
+                    ->name('prints.store');
 
                 // Karcis milik karyawan yang sedang login
                 Route::get('tickets', [EmployeeTicketController::class, 'index'])

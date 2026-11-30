@@ -4,6 +4,7 @@ namespace App\Http\Resources;
 
 use App\Models\ParkingSetting;
 use App\Models\ParkingTransaction;
+use App\Services\PrintService;
 use App\Services\TicketService;
 use Illuminate\Http\Request;
 use Illuminate\Http\Resources\Json\JsonResource;
@@ -47,6 +48,8 @@ class TicketDetailResource extends JsonResource
                 'rounding_minutes' => $ticket->rounding_minutes,
             ],
             'footer_note' => (string) ParkingSetting::getValue('receipt_footer_note', self::DEFAULT_FOOTER),
+            // Berapa kali karcis ini sudah dicetak (untuk penanda "cetak ulang").
+            'print_count' => app(PrintService::class)->count(PrintService::TYPE_TICKET, $ticket),
         ];
     }
 }

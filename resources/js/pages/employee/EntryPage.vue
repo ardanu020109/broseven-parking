@@ -1,13 +1,14 @@
 <script setup>
-import { nextTick, onBeforeUnmount, onMounted, reactive, ref, watch } from 'vue';
+import { nextTick, onMounted, reactive, ref, watch } from 'vue';
 import { Bike, Box, Car, Clock, MapPin, Printer, RotateCcw, Ticket, TriangleAlert, Truck } from 'lucide-vue-next';
 import AlertBox from '@/components/AlertBox.vue';
+import PaperToggle from '@/components/PaperToggle.vue';
 import StatusBadge from '@/components/StatusBadge.vue';
 import TicketCard from '@/components/TicketCard.vue';
 import { createEntry, fetchEntryOptions } from '@/services/entries';
 import { useCurrency } from '@/composables/useCurrency';
 import { useDateFormat } from '@/composables/useDateFormat';
-import { usePrint } from '@/composables/usePrint';
+import { useReceiptPrinter } from '@/composables/useReceiptPrinter';
 import { useToast } from '@/composables/useToast';
 
 const ICONS = { motor: Bike, mobil: Car, truk: Truck, lainnya: Box };
@@ -16,7 +17,7 @@ const PLATE_MAX = 20;
 
 const { formatRupiah } = useCurrency();
 const { formatDateTime } = useDateFormat();
-const { printElement, restorePrint } = usePrint();
+const printer = useReceiptPrinter();
 const toast = useToast();
 
 const options = ref(null);
@@ -172,6 +173,8 @@ async function submit() {
             vehicle_note: form.vehicle_note,
         });
 
+        printer.sync(issued.value.print_count);
+
         // Perbarui badge "Karcis Aktif" di sidebar tanpa menunggu pembaruan berkala.
         window.dispatchEvent(new Event('summary:refresh'));
         toast.success(`Karcis ${issued.value.ticket_number} berhasil diterbitkan.`);
@@ -193,15 +196,13 @@ function next() {
 }
 
 function print() {
-    printElement(ticketBox.value);
+    printer.print({ type: 'ticket', id: issued.value.id, element: ticketBox });
 }
 
 onMounted(async () => {
     await loadOptions();
     focusPlate();
 });
-
-onBeforeUnmount(restorePrint);
 </script>
 
 <template>
@@ -241,7 +242,7 @@ onBeforeUnmount(restorePrint);
                 </div>
                 <div class="card-body ticket-modal-body">
                     <div ref="ticketBox">
-                        <TicketCard :ticket="issued" />
+                        <TicketCard :ticket="issued" :paper="printer.paper.value" :copy="printer.copy.value" />
                     </div>
                 </div>
             </div>
@@ -265,14 +266,27 @@ onBeforeUnmount(restorePrint);
                             <div><dt>Tarif berlaku</dt><dd>{{ formatRupiah(issued.rate.per_hour) }}/jam</dd></div>
                         </dl>
                     </div>
-                    <div class="card-footer row">
-                        <button type="button" class="btn btn-primary" @click="print">
-                            <Printer :size="17" /> Cetak Karcis
-                        </button>
-                        <button type="button" class="btn btn-secondary" @click="next">
-                            <RotateCcw :size="17" /> Kendaraan Berikutnya
-                        </button>
-                        <RouterLink to="/karyawan/karcis" class="btn btn-ghost">Lihat Karcis Aktif</RouterLink>
+                    <div class="card-footer">
+                        <div class="print-controls">
+                            <span>Lebar kertas</span>
+                            <PaperToggle />
+                        </div>
+
+                        <div class="row">
+                            <button
+                                type="button"
+                                class="btn btn-primary"
+                                :class="{ 'is-loading': printer.printing.value }"
+                                :disabled="printer.printing.value"
+                                @click="print"
+                            >
+                                <Printer :size="17" /> Cetak Karcis
+                            </button>
+                            <button type="button" class="btn btn-secondary" @click="next">
+                                <RotateCcw :size="17" /> Kendaraan Berikutnya
+                            </button>
+                            <RouterLink to="/karyawan/karcis" class="btn btn-ghost">Lihat Karcis Aktif</RouterLink>
+                        </div>
                     </div>
                 </div>
             </div>

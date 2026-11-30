@@ -1,24 +1,31 @@
 <script setup>
 import { computed, onMounted, ref, watch } from 'vue';
 import { useRoute } from 'vue-router';
-import { DoorOpen, Inbox, ScanLine, TriangleAlert } from 'lucide-vue-next';
+import { DoorOpen, Inbox, Printer, ScanLine, Ticket, TriangleAlert } from 'lucide-vue-next';
 import AlertBox from '@/components/AlertBox.vue';
 import FeeBreakdown from '@/components/FeeBreakdown.vue';
+import PaperToggle from '@/components/PaperToggle.vue';
+import PaymentReceipt from '@/components/PaymentReceipt.vue';
+import PrintDialog from '@/components/PrintDialog.vue';
 import StatusBadge from '@/components/StatusBadge.vue';
 import { fetchPayment } from '@/services/checkout';
 import { useCurrency } from '@/composables/useCurrency';
 import { useDateFormat } from '@/composables/useDateFormat';
 import { useDuration } from '@/composables/useDuration';
+import { useReceiptPrinter } from '@/composables/useReceiptPrinter';
 
 const route = useRoute();
 const { formatRupiah } = useCurrency();
 const { formatDateTime } = useDateFormat();
 const { formatDuration } = useDuration();
+const printer = useReceiptPrinter();
 
 const payment = ref(null);
 const loading = ref(true);
 const error = ref('');
 const notFound = ref(false);
+const receiptBox = ref(null);
+const ticketPrintOpen = ref(false);
 
 let requestId = 0;
 
@@ -37,6 +44,7 @@ async function load() {
         if (id !== requestId) return;
 
         payment.value = result;
+        printer.sync(result.print_count);
     } catch (err) {
         if (id !== requestId) return;
 
@@ -52,6 +60,12 @@ async function load() {
             loading.value = false;
         }
     }
+}
+
+function printReceipt() {
+    if (!payment.value) return;
+
+    printer.print({ type: 'receipt', id: payment.value.id, element: receiptBox });
 }
 
 watch(() => route.params.id, load);
@@ -107,6 +121,17 @@ onMounted(load);
         <div v-else-if="payment" class="stack">
             <AlertBox v-if="isNew" type="success" title="Pembayaran berhasil dicatat">
                 Kendaraan <strong>{{ payment.ticket.plate_number }}</strong> sudah dinyatakan keluar dan karcisnya tidak dapat dipakai lagi.
+                <div class="alert-actions">
+                    <button
+                        type="button"
+                        class="btn btn-primary btn-sm"
+                        :class="{ 'is-loading': printer.printing.value }"
+                        :disabled="printer.printing.value"
+                        @click="printReceipt"
+                    >
+                        <Printer :size="15" /> Cetak Struk
+                    </button>
+                </div>
             </AlertBox>
 
             <div class="grid-2 detail-layout">
@@ -147,16 +172,59 @@ onMounted(load);
                     </div>
                 </div>
 
-                <div class="card">
-                    <div class="card-header">
-                        <h2 class="card-title">Perhitungan Biaya</h2>
+                <div class="stack">
+                    <div class="card">
+                        <div class="card-header">
+                            <h2 class="card-title">Struk Pembayaran</h2>
+                        </div>
+
+                        <div class="card-body">
+                            <div class="print-controls">
+                                <span>Lebar kertas</span>
+                                <PaperToggle />
+                            </div>
+
+                            <div class="ticket-modal-body">
+                                <div ref="receiptBox">
+                                    <PaymentReceipt :payment="payment" :paper="printer.paper.value" :copy="printer.copy.value" />
+                                </div>
+                            </div>
+
+                            <p class="print-tip">
+                                Di dialog cetak, pilih printer thermal dan ukuran kertas yang sesuai. Cetakan kedua dan
+                                seterusnya otomatis bertanda CETAK ULANG dan tercatat di log aktivitas.
+                            </p>
+                        </div>
+
+                        <div class="card-footer row">
+                            <button
+                                type="button"
+                                class="btn btn-primary"
+                                :class="{ 'is-loading': printer.printing.value }"
+                                :disabled="printer.printing.value"
+                                @click="printReceipt"
+                            >
+                                <Printer :size="17" /> Cetak Struk
+                            </button>
+                            <button type="button" class="btn btn-secondary" @click="ticketPrintOpen = true">
+                                <Ticket :size="17" /> Cetak Ulang Karcis
+                            </button>
+                        </div>
                     </div>
 
-                    <div class="card-body">
-                        <FeeBreakdown :fee="payment.fee" exit-label="Waktu keluar" />
+                    <div class="card">
+                        <div class="card-header">
+                            <h2 class="card-title">Perhitungan Biaya</h2>
+                        </div>
+
+                        <div class="card-body">
+                            <FeeBreakdown :fee="payment.fee" exit-label="Waktu keluar" />
+                        </div>
                     </div>
                 </div>
             </div>
         </div>
+
+        <PrintDialog v-model="ticketPrintOpen" type="ticket" :id="payment?.ticket.id ?? null" />
     </div>
 </template>
