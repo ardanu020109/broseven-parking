@@ -23,7 +23,7 @@
 - [x] Tahap 13 - Validasi QR dan pembayaran
 - [x] Tahap 14 - Cetak karcis dan struk
 - [x] Tahap 15 - Riwayat transaksi
-- [ ] Tahap 16 - Manajemen pengguna
+- [x] Tahap 16 - Manajemen pengguna
 - [ ] Tahap 17 - Pengaturan website
 - [ ] Tahap 18 - Laporan
 - [ ] Tahap 19 - Testing dan debugging

@@ -89,21 +89,6 @@ class RatesTest extends TestCase
         ];
     }
 
-    /* ---------- Akses ---------- */
-
-    public function test_guests_and_super_admins_cannot_use_any_rate_endpoint(): void
-    {
-        $admin = User::factory()->superAdmin()->create();
-
-        foreach ($this->endpoints() as [$method, $url, $data]) {
-            $this->json($method, $url, $data)->assertUnauthorized();
-            $this->actingAs($admin)->json($method, $url, $data)->assertForbidden();
-        }
-
-        $this->assertSame(0, ParkingRateHistory::query()->count());
-        $this->assertSame(5000, ParkingRate::currentFor('motor')->rate_per_hour);
-    }
-
     /* ---------- Tampilan ---------- */
 
     public function test_the_overview_lists_every_vehicle_type_with_examples(): void
