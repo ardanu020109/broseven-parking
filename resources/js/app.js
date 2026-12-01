@@ -12,6 +12,7 @@ import './styles/ticket.css';
 import './styles/entry.css';
 import './styles/rates.css';
 import './styles/checkout.css';
+import './styles/history.css';
 
 const auth = useAuth();
 

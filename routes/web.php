@@ -16,6 +16,7 @@ use App\Http\Controllers\Employee\TicketFormatController as EmployeeTicketFormat
 use App\Http\Controllers\NotificationController;
 use App\Http\Controllers\SuperAdmin\DashboardController as SuperAdminDashboardController;
 use App\Http\Controllers\SuperAdmin\SummaryController as SuperAdminSummaryController;
+use App\Http\Controllers\TransactionController;
 use App\Http\Middleware\EnsureAccountIsActive;
 use Illuminate\Support\Facades\Route;
 
@@ -69,6 +70,13 @@ Route::prefix('api')
             ->group(function () {
                 Route::get('summary', SuperAdminSummaryController::class)->name('summary');
                 Route::get('dashboard', SuperAdminDashboardController::class)->name('dashboard');
+
+                // Seluruh transaksi parkir
+                Route::get('transactions', [TransactionController::class, 'index'])
+                    ->name('transactions.index');
+                Route::get('transactions/{id}', [TransactionController::class, 'show'])
+                    ->whereNumber('id')
+                    ->name('transactions.show');
             });
 
         // Khusus karyawan
@@ -130,6 +138,13 @@ Route::prefix('api')
                 Route::post('prints', [EmployeePrintController::class, 'store'])
                     ->middleware('throttle:60,1,prints')
                     ->name('prints.store');
+
+                // Riwayat transaksi (milik sendiri; semua karyawan jika diberi hak khusus)
+                Route::get('transactions', [TransactionController::class, 'index'])
+                    ->name('transactions.index');
+                Route::get('transactions/{id}', [TransactionController::class, 'show'])
+                    ->whereNumber('id')
+                    ->name('transactions.show');
 
                 // Karcis milik karyawan yang sedang login
                 Route::get('tickets', [EmployeeTicketController::class, 'index'])

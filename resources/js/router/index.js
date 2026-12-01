@@ -43,7 +43,12 @@ const routes = [
                 meta: { title: 'Dashboard' },
             },
             comingSoon('pengguna', 'admin.users', 'Pengguna', '16'),
-            comingSoon('transaksi', 'admin.transactions', 'Transaksi Parkir', '15'),
+            {
+                path: 'transaksi',
+                name: 'admin.transactions',
+                component: () => import('@/pages/superadmin/TransactionsPage.vue'),
+                meta: { title: 'Transaksi Parkir' },
+            },
             comingSoon('laporan', 'admin.reports', 'Laporan', '18'),
             comingSoon('aktivitas', 'admin.activity', 'Aktivitas', '16'),
             comingSoon('pengaturan-website', 'admin.website', 'Pengaturan Website', '17', 'Pengaturan'),
@@ -94,7 +99,12 @@ const routes = [
                 component: () => import('@/pages/employee/PaymentDetailPage.vue'),
                 meta: { title: 'Detail Pembayaran', section: 'Pembayaran' },
             },
-            comingSoon('riwayat', 'employee.history', 'Riwayat Parkir', '15'),
+            {
+                path: 'riwayat',
+                name: 'employee.history',
+                component: () => import('@/pages/employee/HistoryPage.vue'),
+                meta: { title: 'Riwayat Parkir' },
+            },
             {
                 path: 'tarif',
                 name: 'employee.rates',

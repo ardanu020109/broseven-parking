@@ -1,0 +1,88 @@
+/* ==========================================================================
+   Riwayat transaksi: filter, ringkasan, aksi baris, detail
+   ========================================================================== */
+
+.filters {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 12px;
+    padding: 16px 22px 8px;
+}
+
+.filters > * {
+    min-width: 0;
+}
+
+.filters .f-wide {
+    grid-column: span 2;
+}
+
+.filter-foot {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px 10px;
+    padding: 6px 22px 16px;
+    border-bottom: 1px solid var(--color-border);
+}
+
+.filter-foot .spacer {
+    flex: 1;
+}
+
+.chip-btn.is-active {
+    border-color: var(--color-blue);
+    background: var(--color-blue);
+    color: #ffffff;
+}
+
+.row-actions {
+    display: inline-flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 4px;
+}
+
+.live-note {
+    margin-left: 4px;
+    color: var(--color-text-soft);
+    font-size: 0.74rem;
+    font-weight: 400;
+}
+
+.per-page {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 0.84rem;
+}
+
+.per-page .select {
+    width: auto;
+    padding: 6px 34px 6px 10px;
+}
+
+.detail-stack {
+    display: grid;
+    gap: 14px;
+}
+
+.detail-stack > * {
+    min-width: 0;
+}
+
+.detail-badges {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.detail-prints {
+    margin: 0;
+}
+
+@media (max-width: 640px) {
+    .filters .f-wide {
+        grid-column: auto;
+    }
+}

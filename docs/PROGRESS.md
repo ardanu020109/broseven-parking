@@ -21,7 +21,7 @@
 - [x] Tahap 11 - Kendaraan masuk
 - [x] Tahap 12 - Perhitungan biaya
 - [x] Tahap 13 - Validasi QR dan pembayaran
-- [ ] Tahap 14 - Cetak karcis dan struk
+- [x] Tahap 14 - Cetak karcis dan struk
 - [ ] Tahap 15 - Riwayat transaksi
 - [ ] Tahap 16 - Manajemen pengguna
 - [ ] Tahap 17 - Pengaturan website
