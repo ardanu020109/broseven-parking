@@ -13,6 +13,7 @@ import './styles/entry.css';
 import './styles/rates.css';
 import './styles/checkout.css';
 import './styles/history.css';
+import './styles/users.css';
 
 const auth = useAuth();
 

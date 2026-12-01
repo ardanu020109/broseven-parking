@@ -22,7 +22,7 @@
 - [x] Tahap 12 - Perhitungan biaya
 - [x] Tahap 13 - Validasi QR dan pembayaran
 - [x] Tahap 14 - Cetak karcis dan struk
-- [ ] Tahap 15 - Riwayat transaksi
+- [x] Tahap 15 - Riwayat transaksi
 - [ ] Tahap 16 - Manajemen pengguna
 - [ ] Tahap 17 - Pengaturan website
 - [ ] Tahap 18 - Laporan

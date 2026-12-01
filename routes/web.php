@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\AccountController;
 use App\Http\Controllers\Auth\AuthenticatedSessionController;
 use App\Http\Controllers\Auth\CurrentUserController;
 use App\Http\Controllers\Auth\RegisteredUserController;
@@ -14,8 +15,10 @@ use App\Http\Controllers\Employee\SummaryController as EmployeeSummaryController
 use App\Http\Controllers\Employee\TicketController as EmployeeTicketController;
 use App\Http\Controllers\Employee\TicketFormatController as EmployeeTicketFormatController;
 use App\Http\Controllers\NotificationController;
+use App\Http\Controllers\SuperAdmin\ActivityController as SuperAdminActivityController;
 use App\Http\Controllers\SuperAdmin\DashboardController as SuperAdminDashboardController;
 use App\Http\Controllers\SuperAdmin\SummaryController as SuperAdminSummaryController;
+use App\Http\Controllers\SuperAdmin\UserController as SuperAdminUserController;
 use App\Http\Controllers\TransactionController;
 use App\Http\Middleware\EnsureAccountIsActive;
 use Illuminate\Support\Facades\Route;
@@ -63,6 +66,23 @@ Route::prefix('api')
         Route::post('notifications/{id}/read', [NotificationController::class, 'markAsRead'])
             ->name('api.notifications.read');
 
+        // Pengaturan akun (semua pengguna yang login; selalu akun sendiri)
+        Route::prefix('account')->name('api.account.')->group(function () {
+            Route::get('/', [AccountController::class, 'show'])->name('show');
+            Route::put('profile', [AccountController::class, 'updateProfile'])
+                ->middleware('throttle:20,1,profile')
+                ->name('profile');
+            Route::put('password', [AccountController::class, 'changePassword'])
+                ->middleware('throttle:6,1,password')
+                ->name('password');
+            Route::post('avatar', [AccountController::class, 'storeAvatar'])
+                ->middleware('throttle:10,1,avatar')
+                ->name('avatar.store');
+            Route::delete('avatar', [AccountController::class, 'destroyAvatar'])
+                ->middleware('throttle:10,1,avatar')
+                ->name('avatar.destroy');
+        });
+
         // Khusus super admin
         Route::prefix('admin')
             ->name('api.admin.')
@@ -77,6 +97,32 @@ Route::prefix('api')
                 Route::get('transactions/{id}', [TransactionController::class, 'show'])
                     ->whereNumber('id')
                     ->name('transactions.show');
+
+                // Manajemen pengguna
+                Route::get('users', [SuperAdminUserController::class, 'index'])->name('users.index');
+                Route::get('users/{id}', [SuperAdminUserController::class, 'show'])
+                    ->whereNumber('id')
+                    ->name('users.show');
+
+                Route::middleware('throttle:60,1,users')->group(function () {
+                    Route::patch('users/{id}', [SuperAdminUserController::class, 'update'])
+                        ->whereNumber('id')->name('users.update');
+                    Route::post('users/{id}/approve', [SuperAdminUserController::class, 'approve'])
+                        ->whereNumber('id')->name('users.approve');
+                    Route::post('users/{id}/reject', [SuperAdminUserController::class, 'reject'])
+                        ->whereNumber('id')->name('users.reject');
+                    Route::post('users/{id}/activate', [SuperAdminUserController::class, 'activate'])
+                        ->whereNumber('id')->name('users.activate');
+                    Route::post('users/{id}/deactivate', [SuperAdminUserController::class, 'deactivate'])
+                        ->whereNumber('id')->name('users.deactivate');
+                    Route::put('users/{id}/transaction-access', [SuperAdminUserController::class, 'transactionAccess'])
+                        ->whereNumber('id')->name('users.transaction-access');
+                    Route::post('users/{id}/reset-password', [SuperAdminUserController::class, 'resetPassword'])
+                        ->whereNumber('id')->name('users.reset-password');
+                });
+
+                // Log aktivitas
+                Route::get('activities', [SuperAdminActivityController::class, 'index'])->name('activities.index');
             });
 
         // Khusus karyawan

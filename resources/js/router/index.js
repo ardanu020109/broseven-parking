@@ -42,7 +42,12 @@ const routes = [
                 component: () => import('@/pages/superadmin/DashboardPage.vue'),
                 meta: { title: 'Dashboard' },
             },
-            comingSoon('pengguna', 'admin.users', 'Pengguna', '16'),
+            {
+                path: 'pengguna',
+                name: 'admin.users',
+                component: () => import('@/pages/superadmin/UsersPage.vue'),
+                meta: { title: 'Pengguna' },
+            },
             {
                 path: 'transaksi',
                 name: 'admin.transactions',
@@ -50,9 +55,19 @@ const routes = [
                 meta: { title: 'Transaksi Parkir' },
             },
             comingSoon('laporan', 'admin.reports', 'Laporan', '18'),
-            comingSoon('aktivitas', 'admin.activity', 'Aktivitas', '16'),
+            {
+                path: 'aktivitas',
+                name: 'admin.activity',
+                component: () => import('@/pages/superadmin/ActivityPage.vue'),
+                meta: { title: 'Aktivitas' },
+            },
             comingSoon('pengaturan-website', 'admin.website', 'Pengaturan Website', '17', 'Pengaturan'),
-            comingSoon('akun', 'admin.account', 'Akun Saya', '16', 'Pengaturan'),
+            {
+                path: 'akun',
+                name: 'admin.account',
+                component: () => import('@/pages/shared/AccountPage.vue'),
+                meta: { title: 'Akun Saya', section: 'Pengaturan' },
+            },
         ],
     },
 
@@ -117,7 +132,12 @@ const routes = [
                 component: () => import('@/pages/employee/TicketFormatPage.vue'),
                 meta: { title: 'Format Karcis', section: 'Pengaturan' },
             },
-            comingSoon('akun', 'employee.account', 'Akun Saya', '16', 'Pengaturan'),
+            {
+                path: 'akun',
+                name: 'employee.account',
+                component: () => import('@/pages/shared/AccountPage.vue'),
+                meta: { title: 'Akun Saya', section: 'Pengaturan' },
+            },
         ],
     },
 

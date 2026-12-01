@@ -1,0 +1,223 @@
+/* ==========================================================================
+   Pengguna, aktivitas, dan pengaturan akun
+   ========================================================================== */
+
+.user-cell {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    min-width: 0;
+}
+
+.user-cell .avatar {
+    flex-shrink: 0;
+}
+
+.user-cell-text {
+    min-width: 0;
+}
+
+.user-cell-text strong {
+    display: block;
+    color: var(--color-navy);
+}
+
+.user-cell-text small {
+    display: block;
+    color: var(--color-text-soft);
+    font-size: 0.78rem;
+}
+
+.self-tag {
+    margin-left: 6px;
+    padding: 1px 7px;
+    border-radius: var(--radius-full);
+    background: var(--color-blue-50);
+    color: var(--color-blue);
+    font-size: 0.68rem;
+    font-weight: 700;
+    vertical-align: middle;
+}
+
+.status-chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    padding: 16px 22px 0;
+}
+
+.chip-count {
+    margin-left: 6px;
+    padding: 0 7px;
+    border-radius: var(--radius-full);
+    background: rgba(1, 22, 56, 0.1);
+    font-size: 0.74rem;
+}
+
+.chip-btn.is-active .chip-count {
+    background: rgba(255, 255, 255, 0.25);
+}
+
+.chip-btn.is-attention:not(.is-active) {
+    border-color: var(--color-yellow);
+    background: var(--color-yellow-100);
+    color: var(--color-yellow-ink);
+}
+
+.action-group {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.secret-box {
+    display: block;
+    margin: 12px 0;
+    padding: 16px;
+    border: 2px dashed var(--color-navy);
+    border-radius: var(--radius-md);
+    background: var(--color-white);
+    color: var(--color-navy);
+    font-family: var(--font-mono);
+    font-size: 1.5rem;
+    font-weight: 800;
+    letter-spacing: 0.08em;
+    text-align: center;
+    user-select: all;
+}
+
+.detail-head {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+}
+
+.detail-head .avatar {
+    width: 64px;
+    height: 64px;
+    font-size: 1.3rem;
+}
+
+.detail-head h3 {
+    margin: 0 0 6px;
+}
+
+.stat-mini {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 10px;
+}
+
+.stat-mini > div {
+    padding: 10px 12px;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-md);
+    background: var(--color-white);
+}
+
+.stat-mini span {
+    display: block;
+    color: var(--color-text-muted);
+    font-size: 0.72rem;
+}
+
+.stat-mini strong {
+    color: var(--color-navy);
+    font-size: 1.05rem;
+    font-variant-numeric: tabular-nums;
+}
+
+.props-list {
+    display: grid;
+    gap: 6px;
+    margin: 0;
+}
+
+.props-list > div {
+    display: flex;
+    gap: 12px;
+    font-size: 0.86rem;
+}
+
+.props-list dt {
+    flex: 0 0 140px;
+    color: var(--color-text-muted);
+}
+
+.props-list dd {
+    min-width: 0;
+    margin: 0;
+    color: var(--color-navy);
+    font-weight: 600;
+    overflow-wrap: anywhere;
+}
+
+/* ---------- Pengaturan akun ---------- */
+
+.account-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px;
+    align-items: start;
+}
+
+.account-grid > * {
+    min-width: 0;
+}
+
+.avatar-block {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 18px;
+    margin-bottom: 20px;
+    padding-bottom: 20px;
+    border-bottom: 1px solid var(--color-border);
+}
+
+.avatar-xl .avatar {
+    width: 96px;
+    height: 96px;
+    font-size: 1.8rem;
+}
+
+.avatar-actions {
+    display: grid;
+    gap: 8px;
+}
+
+.avatar-actions .row {
+    gap: 8px;
+}
+
+.file-name {
+    color: var(--color-text-muted);
+    font-size: 0.8rem;
+    overflow-wrap: anywhere;
+}
+
+@media (max-width: 1100px) {
+    .account-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 640px) {
+    .stat-mini {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .props-list > div {
+        flex-direction: column;
+        gap: 0;
+    }
+}
+
+.avatar-preview {
+    display: block;
+    width: 96px;
+    height: 96px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 2px solid var(--color-blue-100);
+}
