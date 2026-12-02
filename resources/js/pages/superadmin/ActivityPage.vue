@@ -19,6 +19,7 @@ const BADGES = {
     rate: 'badge-warning',
     security: 'badge-danger',
     website: 'badge-info',
+    report: 'badge-info',
 };
 
 const route = useRoute();

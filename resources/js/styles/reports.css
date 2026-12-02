@@ -1,0 +1,114 @@
+/* ==========================================================================
+   Laporan parkir
+   ========================================================================== */
+
+.report-filter {
+    display: grid;
+    gap: 14px;
+    padding: 18px 22px;
+}
+
+.preset-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.report-custom {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 220px));
+    gap: 12px;
+}
+
+.report-meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px 16px;
+}
+
+.period-line {
+    color: var(--color-navy);
+    font-weight: 700;
+}
+
+.segmented button:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+}
+
+.stats-grid--report {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+/* Tabel panjang digulir di dalam kartu, judul kolom tetap terlihat. */
+.scroll-y {
+    max-height: 420px;
+    overflow: auto;
+}
+
+.scroll-y .table th {
+    position: sticky;
+    top: 0;
+    z-index: 1;
+}
+
+.table tfoot td {
+    padding: 14px 22px;
+    border-top: 2px solid var(--color-navy);
+    background: var(--color-white);
+    color: var(--color-navy);
+    font-weight: 800;
+    font-variant-numeric: tabular-nums;
+}
+
+.share-cell {
+    min-width: 170px;
+}
+
+.share {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.share-track {
+    flex: 1;
+    height: 8px;
+    overflow: hidden;
+    border-radius: var(--radius-full);
+    background: var(--color-blue-50);
+}
+
+.share-bar {
+    display: block;
+    height: 100%;
+    border-radius: inherit;
+    background: var(--color-blue);
+}
+
+.share-text {
+    min-width: 56px;
+    font-size: 0.84rem;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+    text-align: right;
+}
+
+.report-note {
+    margin: 0;
+}
+
+@media (max-width: 1100px) {
+    .stats-grid--report {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 520px) {
+    .stats-grid--report,
+    .report-custom {
+        grid-template-columns: 1fr;
+    }
+}

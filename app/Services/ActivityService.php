@@ -21,6 +21,7 @@ class ActivityService
         'payment' => ['label' => 'Pembayaran', 'prefixes' => ['payment.']],
         'rate' => ['label' => 'Tarif', 'prefixes' => ['rate.']],
         'website' => ['label' => 'Pengaturan website', 'prefixes' => ['website.']],
+        'report' => ['label' => 'Laporan', 'prefixes' => ['report.']],
         'security' => ['label' => 'Keamanan', 'prefixes' => ['security.']],
     ];
 
@@ -54,6 +55,7 @@ class ActivityService
         'website.updated' => 'Pengaturan website diubah',
         'website.image_updated' => 'Gambar website diubah',
         'website.image_removed' => 'Gambar website dihapus',
+        'report.exported' => 'Laporan diekspor',
         'security.forbidden' => 'Akses ditolak',
     ];
 

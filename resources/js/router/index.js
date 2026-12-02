@@ -55,7 +55,12 @@ const routes = [
                 component: () => import('@/pages/superadmin/TransactionsPage.vue'),
                 meta: { title: 'Transaksi Parkir' },
             },
-            comingSoon('laporan', 'admin.reports', 'Laporan', '18'),
+            {
+                path: 'laporan',
+                name: 'admin.reports',
+                component: () => import('@/pages/superadmin/ReportsPage.vue'),
+                meta: { title: 'Laporan' },
+            },
             {
                 path: 'aktivitas',
                 name: 'admin.activity',

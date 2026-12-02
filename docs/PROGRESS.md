@@ -24,7 +24,7 @@
 - [x] Tahap 14 - Cetak karcis dan struk
 - [x] Tahap 15 - Riwayat transaksi
 - [x] Tahap 16 - Manajemen pengguna
-- [ ] Tahap 17 - Pengaturan website
+- [x] Tahap 17 - Pengaturan website
 - [ ] Tahap 18 - Laporan
 - [ ] Tahap 19 - Testing dan debugging
 - [ ] Tahap 20 - Finalisasi dan deployment

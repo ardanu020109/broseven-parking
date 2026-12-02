@@ -19,6 +19,7 @@ use App\Http\Controllers\PublicSiteController;
 use App\Http\Controllers\SpaController;
 use App\Http\Controllers\SuperAdmin\ActivityController as SuperAdminActivityController;
 use App\Http\Controllers\SuperAdmin\DashboardController as SuperAdminDashboardController;
+use App\Http\Controllers\SuperAdmin\ReportController as SuperAdminReportController;
 use App\Http\Controllers\SuperAdmin\SummaryController as SuperAdminSummaryController;
 use App\Http\Controllers\SuperAdmin\UserController as SuperAdminUserController;
 use App\Http\Controllers\SuperAdmin\WebsiteSettingController as SuperAdminWebsiteSettingController;
@@ -114,6 +115,14 @@ Route::prefix('api')
                 Route::get('transactions/{id}', [TransactionController::class, 'show'])
                     ->whereNumber('id')
                     ->name('transactions.show');
+
+                // Laporan parkir dan ekspor CSV
+                Route::get('reports', [SuperAdminReportController::class, 'index'])
+                    ->middleware('throttle:60,1,reports')
+                    ->name('reports.index');
+                Route::get('reports/export', [SuperAdminReportController::class, 'export'])
+                    ->middleware('throttle:10,1,exports')
+                    ->name('reports.export');
 
                 // Manajemen pengguna
                 Route::get('users', [SuperAdminUserController::class, 'index'])->name('users.index');
