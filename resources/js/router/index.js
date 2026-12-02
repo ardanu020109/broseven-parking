@@ -1,5 +1,6 @@
 import { createRouter, createWebHistory } from 'vue-router';
 import { useAuth } from '@/composables/useAuth';
+import { useSite } from '@/composables/useSite';
 
 /** Halaman yang belum dibangun. Dihapus satu per satu pada tahap masing-masing. */
 const comingSoon = (path, name, title, stage, section = null) => ({
@@ -61,7 +62,12 @@ const routes = [
                 component: () => import('@/pages/superadmin/ActivityPage.vue'),
                 meta: { title: 'Aktivitas' },
             },
-            comingSoon('pengaturan-website', 'admin.website', 'Pengaturan Website', '17', 'Pengaturan'),
+            {
+                path: 'pengaturan-website',
+                name: 'admin.website',
+                component: () => import('@/pages/superadmin/WebsiteSettingsPage.vue'),
+                meta: { title: 'Pengaturan Website', section: 'Pengaturan' },
+            },
             {
                 path: 'akun',
                 name: 'admin.account',
@@ -159,7 +165,11 @@ const routes = [
 const router = createRouter({
     history: createWebHistory(),
     routes,
-    scrollBehavior() {
+    scrollBehavior(to) {
+        if (to.hash) {
+            return { el: to.hash, top: 84, behavior: 'smooth' };
+        }
+
         return { top: 0, behavior: 'smooth' };
     },
 });
@@ -187,7 +197,7 @@ router.beforeEach(async (to) => {
 });
 
 router.afterEach((to) => {
-    const appName = 'BroSeven! Parking';
+    const appName = useSite().site.app_name;
 
     document.title = to.meta.title ? `${to.meta.title} | ${appName}` : appName;
 });

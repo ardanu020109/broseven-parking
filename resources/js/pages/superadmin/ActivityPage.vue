@@ -18,6 +18,7 @@ const BADGES = {
     payment: 'badge-success',
     rate: 'badge-warning',
     security: 'badge-danger',
+    website: 'badge-info',
 };
 
 const route = useRoute();

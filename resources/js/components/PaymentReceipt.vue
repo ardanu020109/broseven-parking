@@ -1,6 +1,7 @@
 <script setup>
 import { useCurrency } from '@/composables/useCurrency';
 import { useDateFormat } from '@/composables/useDateFormat';
+import { useSite } from '@/composables/useSite';
 import { useDuration } from '@/composables/useDuration';
 
 defineProps({
@@ -14,14 +15,15 @@ defineProps({
 
 const { formatRupiah } = useCurrency();
 const { formatDateTime } = useDateFormat();
+const { site } = useSite();
 const { formatDuration } = useDuration();
 </script>
 
 <template>
     <div class="receipt" :class="`thermal-${paper}`">
         <div class="receipt-header">
-            <span class="receipt-logo" aria-hidden="true">B7!</span>
-            <span class="receipt-brand">BroSeven! Parking</span>
+            <span class="receipt-logo" aria-hidden="true">{{ site.mark }}</span>
+            <span class="receipt-brand">{{ site.app_name }}</span>
             <span v-if="payment.ticket.location?.name">{{ payment.ticket.location.name }}</span>
             <span v-if="payment.ticket.location?.address">{{ payment.ticket.location.address }}</span>
             <span v-if="payment.ticket.location?.phone">Telp. {{ payment.ticket.location.phone }}</span>

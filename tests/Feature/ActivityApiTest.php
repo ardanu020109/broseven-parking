@@ -77,7 +77,7 @@ class ActivityApiTest extends TestCase
 
         $this->assertSame('2026-11-29 11:30:00', Carbon::parse($response->json('items.0.created_at'))->format('Y-m-d H:i:s'));
         $this->assertSame(['Admin Utama', 'Andi', 'Sari'], collect($response->json('users'))->pluck('name')->all());
-        $this->assertCount(6, $response->json('categories'));
+        $this->assertCount(7, $response->json('categories'));
     }
 
     public function test_properties_and_unknown_actions_are_reported(): void

@@ -20,6 +20,7 @@ class ActivityService
         'parking' => ['label' => 'Karcis dan cetak', 'prefixes' => ['ticket.', 'receipt.']],
         'payment' => ['label' => 'Pembayaran', 'prefixes' => ['payment.']],
         'rate' => ['label' => 'Tarif', 'prefixes' => ['rate.']],
+        'website' => ['label' => 'Pengaturan website', 'prefixes' => ['website.']],
         'security' => ['label' => 'Keamanan', 'prefixes' => ['security.']],
     ];
 
@@ -50,6 +51,9 @@ class ActivityService
         'rate.changed' => 'Tarif diubah',
         'rate.scheduled' => 'Tarif dijadwalkan',
         'rate.pending_cancelled' => 'Jadwal tarif dibatalkan',
+        'website.updated' => 'Pengaturan website diubah',
+        'website.image_updated' => 'Gambar website diubah',
+        'website.image_removed' => 'Gambar website dihapus',
         'security.forbidden' => 'Akses ditolak',
     ];
 

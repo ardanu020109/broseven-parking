@@ -15,10 +15,13 @@ use App\Http\Controllers\Employee\SummaryController as EmployeeSummaryController
 use App\Http\Controllers\Employee\TicketController as EmployeeTicketController;
 use App\Http\Controllers\Employee\TicketFormatController as EmployeeTicketFormatController;
 use App\Http\Controllers\NotificationController;
+use App\Http\Controllers\PublicSiteController;
+use App\Http\Controllers\SpaController;
 use App\Http\Controllers\SuperAdmin\ActivityController as SuperAdminActivityController;
 use App\Http\Controllers\SuperAdmin\DashboardController as SuperAdminDashboardController;
 use App\Http\Controllers\SuperAdmin\SummaryController as SuperAdminSummaryController;
 use App\Http\Controllers\SuperAdmin\UserController as SuperAdminUserController;
+use App\Http\Controllers\SuperAdmin\WebsiteSettingController as SuperAdminWebsiteSettingController;
 use App\Http\Controllers\TransactionController;
 use App\Http\Middleware\EnsureAccountIsActive;
 use Illuminate\Support\Facades\Route;
@@ -45,6 +48,20 @@ Route::prefix('api/auth')->name('api.auth.')->group(function () {
         ->middleware(EnsureAccountIsActive::class)
         ->name('user');
 });
+
+/*
+|--------------------------------------------------------------------------
+| API Publik (tanpa login)
+|--------------------------------------------------------------------------
+| Hanya data yang memang untuk pengunjung beranda. Tidak pernah memuat data
+| internal seperti updated_by atau jalur file.
+*/
+Route::prefix('api/public')
+    ->name('api.public.')
+    ->middleware('throttle:60,1,public')
+    ->group(function () {
+        Route::get('home', [PublicSiteController::class, 'home'])->name('home');
+    });
 
 /*
 |--------------------------------------------------------------------------
@@ -123,6 +140,21 @@ Route::prefix('api')
 
                 // Log aktivitas
                 Route::get('activities', [SuperAdminActivityController::class, 'index'])->name('activities.index');
+
+                // Pengaturan website (konten beranda, merek, logo, favicon)
+                Route::get('website-settings', [SuperAdminWebsiteSettingController::class, 'show'])
+                    ->name('website.show');
+                Route::put('website-settings', [SuperAdminWebsiteSettingController::class, 'update'])
+                    ->middleware('throttle:30,1,website')
+                    ->name('website.update');
+                Route::post('website-settings/images/{kind}', [SuperAdminWebsiteSettingController::class, 'uploadImage'])
+                    ->whereIn('kind', ['logo', 'favicon'])
+                    ->middleware('throttle:20,1,website')
+                    ->name('website.image.store');
+                Route::delete('website-settings/images/{kind}', [SuperAdminWebsiteSettingController::class, 'removeImage'])
+                    ->whereIn('kind', ['logo', 'favicon'])
+                    ->middleware('throttle:20,1,website')
+                    ->name('website.image.destroy');
             });
 
         // Khusus karyawan
@@ -209,11 +241,11 @@ Route::prefix('api')
 | SPA
 |--------------------------------------------------------------------------
 | Route bernama "login" dibutuhkan oleh middleware auth Laravel; tampilannya
-| tetap dirender oleh Vue Router.
+| tetap dirender oleh Vue Router. Halaman HTML-nya membawa data merek.
 */
-Route::view('/login', 'app')->name('login');
+Route::get('/login', SpaController::class)->name('login');
 
 // Semua URL non-API dirender oleh shell Vue (resources/views/app.blade.php).
-Route::view('/{any?}', 'app')
+Route::get('/{any?}', SpaController::class)
     ->where('any', '^(?!api|storage|up|build|sanctum).*$')
     ->name('spa');

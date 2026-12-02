@@ -3,6 +3,7 @@ import { computed } from 'vue';
 import QRCode from '@/components/QRCode.vue';
 import { useCurrency } from '@/composables/useCurrency';
 import { useDateFormat } from '@/composables/useDateFormat';
+import { useSite } from '@/composables/useSite';
 
 const props = defineProps({
     ticket: { type: Object, required: true },
@@ -14,6 +15,7 @@ const props = defineProps({
 
 const { formatRupiah } = useCurrency();
 const { formatDate, formatTime } = useDateFormat();
+const { site } = useSite();
 
 const qrSize = computed(() => (props.paper === '58' ? 140 : 170));
 </script>
@@ -21,8 +23,8 @@ const qrSize = computed(() => (props.paper === '58' ? 140 : 170));
 <template>
     <div class="receipt" :class="`thermal-${paper}`">
         <div class="receipt-header">
-            <span class="receipt-logo" aria-hidden="true">B7!</span>
-            <span class="receipt-brand">BroSeven! Parking</span>
+            <span class="receipt-logo" aria-hidden="true">{{ site.mark }}</span>
+            <span class="receipt-brand">{{ site.app_name }}</span>
             <span v-if="ticket.location?.name">{{ ticket.location.name }}</span>
             <span v-if="ticket.location?.address">{{ ticket.location.address }}</span>
             <span v-if="ticket.location?.phone">Telp. {{ ticket.location.phone }}</span>

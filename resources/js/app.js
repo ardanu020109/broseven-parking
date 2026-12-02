@@ -14,6 +14,7 @@ import './styles/rates.css';
 import './styles/checkout.css';
 import './styles/history.css';
 import './styles/users.css';
+import './styles/website.css';
 
 const auth = useAuth();
 

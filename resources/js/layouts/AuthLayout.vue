@@ -1,5 +1,9 @@
 <script setup>
-import { Clock, QrCode, ShieldCheck, SquareParking } from 'lucide-vue-next';
+import { Clock, QrCode, ShieldCheck } from 'lucide-vue-next';
+import SiteLogo from '@/components/SiteLogo.vue';
+import { useSite } from '@/composables/useSite';
+
+const { site } = useSite();
 
 defineProps({
     wide: { type: Boolean, default: false },
@@ -10,8 +14,8 @@ defineProps({
     <div class="auth-shell">
         <aside class="auth-aside">
             <RouterLink to="/" class="auth-brand">
-                <span class="brand-mark"><SquareParking :size="20" /></span>
-                BroSeven! Parking
+                <SiteLogo />
+                {{ site.app_name }}
             </RouterLink>
 
             <div>
@@ -42,8 +46,8 @@ defineProps({
         <main class="auth-main">
             <div class="auth-card" :class="{ 'auth-card--wide': wide }">
                 <RouterLink to="/" class="auth-mobile-brand">
-                    <span class="brand-mark"><SquareParking :size="20" /></span>
-                    BroSeven! Parking
+                    <SiteLogo />
+                    {{ site.app_name }}
                 </RouterLink>
                 <slot />
             </div>

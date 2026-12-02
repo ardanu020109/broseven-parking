@@ -1,5 +1,7 @@
 <script setup>
-import { LogOut, SquareParking } from 'lucide-vue-next';
+import { LogOut } from 'lucide-vue-next';
+import SiteLogo from './SiteLogo.vue';
+import { useSite } from '@/composables/useSite';
 import UserAvatar from './UserAvatar.vue';
 
 defineProps({
@@ -11,13 +13,15 @@ defineProps({
 });
 
 defineEmits(['close', 'logout']);
+
+const { site } = useSite();
 </script>
 
 <template>
     <aside class="sidebar" :class="{ 'is-open': open }" aria-label="Menu utama">
         <RouterLink :to="home" class="sidebar-brand" @click="$emit('close')">
-            <span class="brand-mark"><SquareParking :size="20" /></span>
-            <span>BroSeven! Parking</span>
+            <SiteLogo />
+            <span class="brand-name">{{ site.app_name }}</span>
         </RouterLink>
 
         <nav class="sidebar-nav">
