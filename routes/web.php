@@ -25,6 +25,7 @@ use App\Http\Controllers\SuperAdmin\UserController as SuperAdminUserController;
 use App\Http\Controllers\SuperAdmin\WebsiteSettingController as SuperAdminWebsiteSettingController;
 use App\Http\Controllers\TransactionController;
 use App\Http\Middleware\EnsureAccountIsActive;
+use App\Http\Middleware\EnsurePasswordIsChanged;
 use Illuminate\Support\Facades\Route;
 
 /*
@@ -73,7 +74,7 @@ Route::prefix('api/public')
 | menyembunyikan menu di frontend.
 */
 Route::prefix('api')
-    ->middleware(['auth', EnsureAccountIsActive::class, 'throttle:120,1'])
+    ->middleware(['auth', EnsureAccountIsActive::class, EnsurePasswordIsChanged::class, 'throttle:120,1'])
     ->group(function () {
 
         // Semua pengguna yang login (hanya menyentuh notifikasi miliknya)

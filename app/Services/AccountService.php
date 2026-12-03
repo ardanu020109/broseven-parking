@@ -67,7 +67,7 @@ class AccountService
      */
     public function changePassword(User $user, string $password, string $currentSessionId): void
     {
-        $user->forceFill(['password' => $password]);
+        $user->forceFill(['password' => $password, 'must_change_password' => false]);
         $user->setRememberToken(Str::random(60));
         $user->save();
 

@@ -117,10 +117,17 @@ async function savePassword() {
     savingPassword.value = true;
 
     try {
+        const wasForced = auth.user.value?.must_change_password === true;
+
         await changePassword({ ...passwordForm });
 
         Object.assign(passwordForm, { current_password: '', password: '', password_confirmation: '' });
         toast.success('Password berhasil diubah. Sesi di perangkat lain telah diakhiri.');
+
+        if (wasForced) {
+            await auth.refresh();
+            await router.replace(auth.homePath());
+        }
     } catch (err) {
         const status = err.response?.status;
 
@@ -241,6 +248,10 @@ onBeforeUnmount(clearPicked);
                 <p class="page-subtitle">Kelola profil, foto, dan keamanan akun Anda.</p>
             </div>
         </div>
+
+        <AlertBox v-if="auth.user.value?.must_change_password" type="warning" title="Ganti password sementara Anda">
+            Password Anda baru direset oleh super admin. Buat password baru yang hanya Anda ketahui. Fitur lain terkunci sampai password diganti.
+        </AlertBox>
 
         <div v-if="loadError" class="card">
             <div class="empty-state">

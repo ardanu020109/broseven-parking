@@ -352,7 +352,7 @@ class UserManagementService
                 throw new UserActionException('Password hanya dapat direset untuk akun aktif atau nonaktif.', 'invalid_state');
             }
 
-            $target->forceFill(['password' => $password]);
+            $target->forceFill(['password' => $password, 'must_change_password' => true]);
             $this->invalidateSessions($target);
 
             // Password tidak pernah dicatat di log.

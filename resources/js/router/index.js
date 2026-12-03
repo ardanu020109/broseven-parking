@@ -193,6 +193,11 @@ router.beforeEach(async (to) => {
         return auth.homePath();
     }
 
+    // Password sementara dari reset admin: wajib diganti dulu sebelum memakai fitur lain.
+    if (auth.user.value?.must_change_password && !['employee.account', 'admin.account'].includes(to.name)) {
+        return { name: auth.user.value.role === 'super_admin' ? 'admin.account' : 'employee.account', query: { wajib: '1' } };
+    }
+
     // Role tidak sesuai: arahkan ke halaman utama role-nya sendiri.
     if (to.meta.roles && !to.meta.roles.includes(auth.user.value?.role)) {
         return auth.homePath();

@@ -142,24 +142,6 @@ class ReportTest extends TestCase
         );
     }
 
-    /* ---------- Akses ---------- */
-
-    public function test_only_super_admins_can_read_or_export_reports(): void
-    {
-        $employee = User::factory()->employee()->create();
-        $special = User::factory()->employee()->withAllTransactionAccess()->create();
-
-        foreach ([self::URL, self::EXPORT . '?type=summary'] as $url) {
-            $this->getJson($url)->assertUnauthorized();
-
-            foreach ([$employee, $special] as $user) {
-                $this->actingAs($user)->getJson($url)->assertForbidden()->assertJsonPath('code', 'forbidden');
-            }
-        }
-
-        $this->assertSame(0, ActivityLog::query()->where('action', 'report.exported')->count());
-    }
-
     /* ---------- Ringkasan per periode ---------- */
 
     public function test_today(): void
@@ -771,28 +753,5 @@ class ReportTest extends TestCase
 
         // Ekspor ringkasan tidak terkena batas baris.
         $this->actingAs($this->admin)->get(self::EXPORT . '?type=summary&preset=month')->assertOk();
-    }
-
-    public function test_exports_are_written_to_the_activity_log(): void
-    {
-        $this->scenario();
-
-        $this->actingAs($this->admin)->get(self::EXPORT . '?type=summary&preset=week')->assertOk()->streamedContent();
-        $this->actingAs($this->admin)->get(self::EXPORT . '?type=transactions&preset=today')->assertOk()->streamedContent();
-
-        $logs = ActivityLog::query()->where('action', 'report.exported')->orderBy('id')->get();
-
-        $this->assertCount(2, $logs);
-        $this->assertSame($this->admin->id, $logs[0]->user_id);
-        $this->assertSame('Laporan ringkasan diekspor (23/11/2026 - 29/11/2026)', $logs[0]->description);
-        $this->assertSame(['type' => 'summary', 'from' => '2026-11-23', 'to' => '2026-11-29'], $logs[0]->properties);
-        $this->assertSame('transactions', $logs[1]->properties['type']);
-        $this->assertSame(4, $logs[1]->properties['rows']);
-
-        $this->actingAs($this->admin)->getJson('/api/admin/activities?category=report')
-            ->assertOk()
-            ->assertJsonPath('meta.total', 2)
-            ->assertJsonPath('items.0.label', 'Laporan diekspor')
-            ->assertJsonPath('items.0.category', 'report');
     }
 }

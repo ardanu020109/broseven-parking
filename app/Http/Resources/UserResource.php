@@ -24,6 +24,7 @@ class UserResource extends JsonResource
             'avatar_url' => $this->avatar_url,
             'initials' => $this->initials,
             'can_view_all_transactions' => $this->canViewAllTransactions(),
+            'must_change_password' => (bool) $this->must_change_password,
             'last_login_at' => $this->last_login_at?->toIso8601String(),
         ];
     }
