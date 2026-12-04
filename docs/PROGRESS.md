@@ -26,5 +26,5 @@
 - [x] Tahap 16 - Manajemen pengguna
 - [x] Tahap 17 - Pengaturan website
 - [ ] Tahap 18 - Laporan
-- [ ] Tahap 19 - Testing dan debugging
+- [x] Tahap 19 - Testing dan debugging
 - [ ] Tahap 20 - Finalisasi dan deployment

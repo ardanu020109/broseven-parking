@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Middleware\ApplyDeploymentSettings;
 use App\Http\Middleware\EnsureUserHasRole;
 use App\Http\Middleware\SecurityHeaders;
 use Illuminate\Foundation\Application;
@@ -16,6 +17,9 @@ return Application::configure(basePath: dirname(__DIR__))
         $middleware->alias([
             'role' => EnsureUserHasRole::class,
         ]);
+
+        // Global: dijalankan setelah TrustProxies bawaan Laravel.
+        $middleware->append(ApplyDeploymentSettings::class);
 
         $middleware->web(append: [
             SecurityHeaders::class,

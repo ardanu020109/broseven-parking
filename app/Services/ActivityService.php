@@ -31,6 +31,7 @@ class ActivityService
         'auth.login_failed' => 'Login gagal',
         'auth.login_blocked' => 'Login ditolak',
         'user.registered' => 'Registrasi karyawan',
+        'user.created' => 'Akun dibuat lewat konsol',
         'user.approved' => 'Registrasi disetujui',
         'user.rejected' => 'Registrasi ditolak',
         'user.activated' => 'Akun diaktifkan',

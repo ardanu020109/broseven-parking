@@ -6,7 +6,7 @@
     <meta name="csrf-token" content="{{ csrf_token() }}">
     <title>{{ $site['app_name'] }}</title>
     <link rel="icon" href="{{ $site['favicon_url'] ?? asset('favicon.ico') }}">
-    <script>window.__SITE__ = {{ \Illuminate\Support\Js::from($site) }};</script>
+    <script @if ($cspNonce = \Illuminate\Support\Facades\Vite::cspNonce()) nonce="{{ $cspNonce }}" @endif>window.__SITE__ = {{ \Illuminate\Support\Js::from($site) }};</script>
     @vite(['resources/js/app.js'])
 </head>
 <body>

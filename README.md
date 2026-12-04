@@ -1,58 +1,58 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+# BroSeven! Parking
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+Sistem manajemen parkir berbasis web: karcis QR Code, validasi dan pembayaran saat kendaraan keluar,
+tarif yang dapat diatur, cetak karcis dan struk thermal, riwayat, laporan, serta beranda publik.
 
-## About Laravel
+Stack: Laravel 13 (PHP 8.3+), Vue 3 (Composition API), Vite, MySQL/MariaDB, CSS manual.
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+## Peran
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+| Peran | Kemampuan |
+|---|---|
+| **Karyawan** | Kendaraan masuk dan karcis, validasi QR, pembayaran, cetak, riwayat milik sendiri, tarif, format nomor karcis |
+| **Super Admin** | Dashboard, seluruh transaksi, laporan dan ekspor CSV, manajemen pengguna, aktivitas, pengaturan website |
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+Registrasi karyawan baru menunggu persetujuan super admin.
 
-## Learning Laravel
+## Pengembangan (Windows + Laragon)
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework.
-
-In addition, [Laracasts](https://laracasts.com) contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
-
-You can also watch bite-sized lessons with real-world projects on [Laravel Learn](https://laravel.com/learn), where you will be guided through building a Laravel application from scratch while learning PHP fundamentals.
-
-## Agentic Development
-
-Laravel's predictable structure and conventions make it ideal for AI coding agents like Claude Code, Cursor, and GitHub Copilot. Install [Laravel Boost](https://laravel.com/docs/ai) to supercharge your AI workflow:
-
-```bash
-composer require laravel/boost --dev
-
-php artisan boost:install
+```powershell
+composer install
+npm install
+Copy-Item .env.example .env
+php artisan key:generate
+# Buat dua database: broseven_parking dan broseven_parking_test
+php artisan migrate --seed
+php artisan storage:link
+php artisan serve        # terminal 1
+npm run dev              # terminal 2
 ```
 
-Boost provides your agent 15+ tools and skills that help agents build Laravel applications while following best practices.
+Buka http://localhost:8000. Akun pengembangan ada di `.env` (`SUPERADMIN_*`).
+Akun ini hanya untuk pengembangan dan **tidak boleh dibawa ke produksi**.
 
-## Contributing
+## Perintah penting
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
+| Perintah | Fungsi |
+|---|---|
+| `php artisan test` | Seluruh test otomatis |
+| `php artisan tinker --execute="require base_path('database/checks/all.php');"` | Semua skrip pengecekan data (development atau staging) |
+| `php artisan tinker --execute="require base_path('database/checks/health_check.php');"` | Kesehatan sistem |
+| `php artisan tinker --execute="require base_path('database/checks/release_check.php');"` | Kesiapan produksi |
+| `php artisan broseven:create-admin` | Membuat super admin (prompt password tersembunyi) |
+| `php artisan broseven:backup` | Cadangan database (.sql.gz) |
 
-## Code of Conduct
+## Dokumentasi
 
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
+- [Deployment, pembaruan, rollback, backup](docs/DEPLOYMENT.md)
+- [Panduan operator (karyawan)](docs/OPERATOR.md)
+- [Panduan administrator](docs/ADMIN.md)
+- [Catatan progres pembangunan](docs/PROGRESS.md)
 
-## Security Vulnerabilities
+## Batasan yang perlu diketahui
 
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
-
-## License
-
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+- **Kamera hanya bekerja di `localhost` atau HTTPS.** Untuk server LAN tanpa sertifikat, gunakan pemindai USB atau input manual.
+- Pembayaran QRIS, debit, dan metode lain **hanya dicatat**. Tidak ada integrasi payment gateway.
+- Reset password dilakukan super admin (tidak ada pemulihan lewat email). Password sementara wajib diganti pada login pertama.
+- Satu lokasi parkir.
+- Logo gambar tidak dicetak pada karcis thermal. Karcis memakai nama aplikasi dan monogram.
