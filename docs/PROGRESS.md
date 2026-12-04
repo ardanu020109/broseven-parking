@@ -27,4 +27,4 @@
 - [x] Tahap 17 - Pengaturan website
 - [ ] Tahap 18 - Laporan
 - [x] Tahap 19 - Testing dan debugging
-- [ ] Tahap 20 - Finalisasi dan deployment
+- [x] Tahap 20 - Finalisasi dan deployment
